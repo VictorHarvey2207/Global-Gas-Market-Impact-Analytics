@@ -3,9 +3,6 @@ import pandas as pd
 import requests
 from producer import publish
 
-START_DATE = "2020-01-01"
-END_DATE = "2026-10-21"
-
 # Mixed frequencies on purpose: daily, weekly, monthly, quarterly.
 SERIES = {
     "DPRIME": "Bank Prime Loan Rate",            # daily
@@ -26,7 +23,7 @@ def fetch_and_publish(producer):
     count = 0
     for sid, name in SERIES.items():
         try:
-            response = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv",params={"id": sid, "cosd": START_DATE, "coed": END_DATE},timeout=30)
+            response = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv",params={"id": sid},timeout=30)
             response.raise_for_status()
             # dtype=str + keep_default_na=False: keep "", ".", etc. exactly as sent
             df = pd.read_csv(StringIO(response.text), dtype=str,keep_default_na=False)

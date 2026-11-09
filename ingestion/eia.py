@@ -21,13 +21,20 @@ def fetch_and_publish(producer):
     count = 0
     for sid, name in SERIES.items():
         try:
-            response = requests.get(f"https://api.eia.gov/v2/seriesid/{sid}",params={"api_key": API_KEY, "length": 5000},timeout=30)
-            response.raise_for_status()
-            result = response.json()
-            if "response" not in result:
-                print(f"EIA error for {name}: {result}")
-                continue
-            for row in result["response"]["data"]:   # NO null / "." filtering
+            rows, offset = [], 0
+            while True:   # API caps at 5000 rows/request; page through full history
+                response = requests.get(f"https://api.eia.gov/v2/seriesid/{sid}",params={"api_key": API_KEY, "length": 5000, "offset": offset},timeout=30)
+                response.raise_for_status()
+                result = response.json()
+                if "response" not in result:
+                    print(f"EIA error for {name}: {result}")
+                    break
+                page = result["response"]["data"]
+                rows.extend(page)
+                offset += len(page)
+                if len(page) < 5000:
+                    break
+            for row in rows:   # NO null / "." filtering
                 extra = {"unit": row.get("units"),"description": row.get("series-description")}
                 if publish(producer, "eia", name, row.get("period"),row.get("value"), series_id=sid, extra=extra):
                     count += 1

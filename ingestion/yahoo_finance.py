@@ -1,9 +1,6 @@
 import yfinance as yf
 from producer import publish
 
-START_DATE = "2020-01-01"
-END_DATE = "2026-10-21"
-
 # Several markets with different holiday calendars -> NaN gaps on the days
 # one exchange is closed but another is open (kept on purpose).
 TICKERS = {
@@ -20,7 +17,7 @@ TICKERS = {
 # raw prices, plus separate Adj Close
 # dividends / splits columns (mostly 0 / NaN)
 def fetch_and_publish(producer):
-    stocks = yf.download(list(TICKERS),start=START_DATE,end=END_DATE,interval="1d",auto_adjust=False,actions=True,progress=False)
+    stocks = yf.download(list(TICKERS),period="max",interval="1d",auto_adjust=False,actions=True,progress=False)
     if stocks.empty:
         print("Yahoo Finance returned no data.")
         return 0
