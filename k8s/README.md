@@ -100,9 +100,10 @@ kubectl -n market-data port-forward svc/dashboard 8501:80
 Open http://localhost:8501
 
 ## Watch it live
-
+bash
 ```
-bash k8s/monitor.sh
+chmod +x k8s/monitor.sh 
+k8s/monitor.sh
 ```
 
 It refreshes about every 2 seconds and shows the pods, how many messages are in kafka, the numbers in mongodb and hdfs, and the last batch of each stream. The kafka and hdfs numbers are slow to get (about 2 seconds each), so they are updated every 10th round. During the history load you can see the monthly prices go up to 25322. Stop it with Ctrl-C.
@@ -118,6 +119,10 @@ kubectl -n market-data port-forward svc/dashboard 8501:80
 Then open http://localhost:8501
 
 This method directly forwards to your Streamlit dashboard application running in the cluster.
+or run this if you're having problems with the api
+```
+minikube service dashboard -n market-data --url
+```
 
 ### Using the Kubernetes system dashboard
 If you want to view Kubernetes resources (pods, services, etc.), run:

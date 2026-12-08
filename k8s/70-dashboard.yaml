@@ -11,8 +11,8 @@ spec:
     spec:
       containers:
         - name: dashboard
-          image: market-data/dashboard:latest
-          imagePullPolicy: IfNotPresent
+          image: dashboard-local:latest
+          imagePullPolicy: Never
           ports: [{containerPort: 8501}]
           readinessProbe:
             httpGet: {path: /_stcore/health, port: 8501}
