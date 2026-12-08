@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: namenode, namespace: market-data}
+spec:
+  serviceName: namenode
+  replicas: 1
+  selector: {matchLabels: {app: namenode}}
+  template:
+    metadata: {labels: {app: namenode}}
+    spec:
+      containers:
+        - name: namenode
+          image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+          ports: [{containerPort: 9000}, {containerPort: 9870}]
+          env:
+            - {name: CLUSTER_NAME, value: market-data}
+            - {name: CORE_CONF_fs_defaultFS, value: "hdfs://namenode:9000"}
+            - {name: HDFS_CONF_dfs_replication, value: "1"}
+            - {name: HDFS_CONF_dfs_webhdfs_enabled, value: "true"}
+            - {name: HDFS_CONF_dfs_permissions_enabled, value: "false"}
+          volumeMounts: [{name: data, mountPath: /hadoop/dfs/name}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: namenode, namespace: market-data}
+spec:
+  selector: {app: namenode}
+  ports:
+    - {name: rpc, port: 9000}
+    - {name: web, port: 9870}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: datanode, namespace: market-data}
+spec:
+  serviceName: datanode
+  replicas: 1
+  selector: {matchLabels: {app: datanode}}
+  template:
+    metadata: {labels: {app: datanode}}
+    spec:
+      containers:
+        - name: datanode
+          image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+          ports: [{containerPort: 9864}]
+          env:
+            - {name: CORE_CONF_fs_defaultFS, value: "hdfs://namenode:9000"}
+            - {name: HDFS_CONF_dfs_replication, value: "1"}
+          volumeMounts: [{name: data, mountPath: /hadoop/dfs/data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 10Gi}}
+---
+# headless service so the datanode's pod hostname resolves for WebHDFS redirects
+apiVersion: v1
+kind: Service
+metadata: {name: datanode, namespace: market-data}
+spec:
+  clusterIP: None
+  selector: {app: datanode}
+  ports: [{port: 9864}]

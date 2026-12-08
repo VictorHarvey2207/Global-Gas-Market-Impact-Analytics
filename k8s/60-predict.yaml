@@ -1,0 +1,22 @@
+# trains the forecast every 6 hours
+# run it now: kubectl -n market-data create job --from=cronjob/spark-predict predict-now
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: spark-predict, namespace: market-data}
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: predict
+              image: market-data/spark:latest
+              imagePullPolicy: IfNotPresent
+              command: ["/opt/spark/bin/spark-submit", "--master", "local[*]", "/app/predict.py"]
+              resources: {requests: {memory: 1Gi}, limits: {memory: 3Gi}}

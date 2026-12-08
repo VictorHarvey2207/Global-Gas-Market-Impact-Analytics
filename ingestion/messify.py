@@ -1,128 +1,142 @@
-#yeah bruv the prof wants the data to be "bad" so we have work to do so uh this file takes that shit to the next level
-#i uh did not write this shit myself, sadly, i think if i tried i could copy it from some existing repo
-#but uh the temptation to use claude code was too strong, so uh, let the record show that i gave in at this instance
-#for the record, claude code took like 12s to write all this, not like minutes, so uh yeah that's what i've got in my defense
-
-import os
 import random
-from datetime import datetime
+from datetime import datetime, timezone
 
-MESSY_MODE = os.getenv("MESSY_MODE", "1") != "0"
-rng = random.Random(int(os.getenv("MESSY_SEED", "42")))
-
-DUPLICATE_EXACT = 0.03
-DUPLICATE_CONFLICT = 0.01      # same key, different value
-NAME_VARIANT = 0.05
-SOURCE_VARIANT = 0.03
-DATE_REFORMAT = 0.18           # total, split below
-VALUE_NULL = 0.02
-VALUE_JUNK_STRING = 0.015
-VALUE_SENTINEL = 0.01
-VALUE_OUTLIER = 0.005
-VALUE_FORMATTED = 0.04
-SHUFFLE_WINDOW = 500
-
-JUNK = ["N/A", "n/a", "null", "NULL", "", ".", "--", "NaN", "missing"]
-SENTINELS = ["-999", "-9999", "0", "999999"]
+# same seed every time, so the mess is the same on every run
+rng = random.Random(42)
 
 
-def _name_variant(name):
-    return rng.choice([
-        name.lower(),
-        name.upper(),
-        f" {name}",
-        f"{name} ",
-        name.replace(" ", "_"),
-        name.replace(" ", ""),
-        name.replace("&", "and"),
-    ])
+def name_variant(name):
+    # change how the name is written
+    options = [name.lower(), name.upper(), " " + name, name + " ", name.replace(" ", "_"), name.replace(" ", ""), name.replace("&", "and")]
+    return rng.choice(options)
 
 
-def _source_variant(source):
-    return rng.choice([source.upper(), source.capitalize(), f"{source}_api", f" {source}"])
+def source_variant(source):
+    # change how the source is written
+    options = [source.upper(), source.capitalize(), source + "_api", " " + source]
+    return rng.choice(options)
 
 
-def _reformat_date(raw):
+def reformat_date(text):
+    # only dates like 2024-01-05 can be rewritten
     try:
-        d = datetime.strptime(str(raw)[:10], "%Y-%m-%d")
+        d = datetime.strptime(str(text)[:10], "%Y-%m-%d")
     except ValueError:
-        return raw
-    return rng.choice([
-        d.strftime("%m/%d/%Y"),        # 01/05/2024 (US, ambiguous with DD/MM)
+        return text
+
+    bad_date = rng.choice(["TBD", "", "unknown", "0000-00-00"])
+    options = [
         d.strftime("%m/%d/%Y"),
-        d.strftime("%d-%b-%Y"),        # 05-Jan-2024
-        d.strftime("%Y%m%d"),          # 20240105
+        d.strftime("%m/%d/%Y"),
+        d.strftime("%d-%b-%Y"),
+        d.strftime("%Y%m%d"),
         d.strftime("%Y/%m/%d"),
-        d.strftime("%d.%m.%Y"),        # 05.01.2024 (EU)
-        d.strftime("%B %d, %Y"),       # January 05, 2024
+        d.strftime("%d.%m.%Y"),
+        d.strftime("%B %d, %Y"),
         d.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        rng.choice(["TBD", "", "unknown", "0000-00-00"]),   # unparseable
-    ])
+        bad_date,
+    ]
+    return rng.choice(options)
 
 
-def _mutate_value(value):
+def change_value(value):
     r = rng.random()
-    if r < VALUE_NULL:
+
+    # 2% missing
+    if r < 0.02:
         return None
-    r -= VALUE_NULL
-    if r < VALUE_JUNK_STRING:
-        return rng.choice(JUNK)
-    r -= VALUE_JUNK_STRING
-    if r < VALUE_SENTINEL:
-        return rng.choice(SENTINELS)
-    r -= VALUE_SENTINEL
-    if r < VALUE_OUTLIER:
+    r = r - 0.02
+
+    # 1.5% text that is not a number
+    if r < 0.015:
+        return rng.choice(["N/A", "n/a", "null", "NULL", "", ".", "--", "NaN", "missing"])
+    r = r - 0.015
+
+    # 1% fake "no data" number
+    if r < 0.01:
+        return rng.choice(["-999", "-9999", "0", "999999"])
+    r = r - 0.01
+
+    # 0.5% value that is far too big or too small
+    if r < 0.005:
         try:
-            f = float(value)
+            number = float(value)
         except (TypeError, ValueError):
             return value
-        return str(rng.choice([f * 100, f / 100, -abs(f), f * 1000]))
-    r -= VALUE_OUTLIER
-    if r < VALUE_FORMATTED:
+        return str(rng.choice([number * 100, number / 100, -abs(number), number * 1000]))
+    r = r - 0.005
+
+    # 4% number written in a different way
+    if r < 0.04:
         try:
-            f = float(value)
+            number = float(value)
         except (TypeError, ValueError):
             return value
-        return rng.choice([f"{f:,.2f}", f" {value} ", f"${f:.2f}", f"{f:.2f}%", f"{f:e}"])
+        options = [format(number, ",.2f"), " " + str(value) + " ", "$" + format(number, ".2f"), format(number, ".2f") + "%", format(number, "e")]
+        return rng.choice(options)
+
     return value
 
 
 def messify(record):
-    """Return a list of records (0..2) derived from one clean-ish record."""
-    if not MESSY_MODE:
-        return [record]
+    # returns the record, changed, and sometimes a repeat of it
+    record = dict(record)
 
-    rec = dict(record)
-    if rng.random() < NAME_VARIANT:
-        rec["indicator"] = _name_variant(rec["indicator"])
-    if rng.random() < SOURCE_VARIANT:
-        rec["source"] = _source_variant(rec["source"])
-    if rng.random() < DATE_REFORMAT:
-        rec["date"] = _reformat_date(rec["date"])
-    rec["value"] = _mutate_value(rec["value"])
+    if rng.random() < 0.05:
+        record["indicator"] = name_variant(record["indicator"])
 
-    out = [rec]
+    if rng.random() < 0.03:
+        record["source"] = source_variant(record["source"])
+
+    if rng.random() < 0.18:
+        record["date"] = reformat_date(record["date"])
+
+    record["value"] = change_value(record["value"])
+
+    result = [record]
     r = rng.random()
-    if r < DUPLICATE_EXACT:
-        out.append(dict(rec))
-    elif r < DUPLICATE_EXACT + DUPLICATE_CONFLICT:
-        dup = dict(rec)
+
+    if r < 0.03:
+        # exact repeat
+        result.append(dict(record))
+    elif r < 0.03 + 0.01:
+        # repeat with a slightly different value
+        repeat = dict(record)
         try:
-            dup["value"] = str(round(float(rec["value"]) * rng.uniform(0.97, 1.03), 4))
+            number = float(record["value"])
+            repeat["value"] = str(round(number * rng.uniform(0.97, 1.03), 4))
         except (TypeError, ValueError):
             pass
-        dup["ingested_at"] = datetime.utcnow().isoformat()
-        out.append(dup)
-    return out
+        repeat["ingested_at"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
+        result.append(repeat)
+
+    return result
 
 
 def shuffle_buffer(buffer):
-    """Shuffle in windows so records arrive out of order (not globally)."""
-    if not MESSY_MODE:
-        return buffer
+    # shuffle in groups of 500, so the records arrive out of order
     result = []
-    for i in range(0, len(buffer), SHUFFLE_WINDOW):
-        chunk = buffer[i:i + SHUFFLE_WINDOW]
-        rng.shuffle(chunk)
-        result.extend(chunk)
+    for i in range(0, len(buffer), 500):
+        group = buffer[i:i + 500]
+        rng.shuffle(group)
+        result.extend(group)
+    return result
+
+
+def messify_news(record):
+    # news records: a bad time, a missing id, a bad tone, or a repeat
+    record = dict(record)
+    r = rng.random()
+
+    if r < 0.02:
+        record["published"] = rng.choice(["TBD", "", "unknown", "0000-00-00", "yesterday"])
+    elif r - 0.02 < 0.01:
+        record["item_id"] = None
+    elif r - 0.02 - 0.01 < 0.03:
+        record["tone"] = rng.choice(["N/A", "n/a", "null", "NULL", "", ".", "--", "NaN", "missing"])
+
+    result = [record]
+    if rng.random() < 0.03:
+        result.append(dict(record))
+
     return result

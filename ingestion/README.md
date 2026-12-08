@@ -1,53 +1,18 @@
-Run all this from `ingestion/` directory
+# Ingestion
 
-## 1. Install dependencies
+These files get the data and send it to kafka.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+- run.py : gets eia, fred and yahoo data and sends it to the kafka topic market-data
+  - `python run.py history` gets the full history (run it once)
+  - `python run.py daily` gets only the last 400 days (runs every day)
+- live_news.py : gets the gdelt news and sends it to the kafka topic live-news, it keeps running
+- producer.py : sends the records to kafka
+- messify.py : adds mess to the data on purpose (wrong dates, missing values, repeats, wrong numbers)
+- catalog.py : the list of all series and their official names
+- sources/ : one file for each source (eia.py, fred.py, yahoo_finance.py)
 
-## 2. Start Kafka and check status
+The messy data is on purpose, the professor wants us to clean it. The mess is always the same because the random seed is fixed.
 
-```bash
-docker compose up -d
-docker compose ps
-```
+On kubernetes `run.py history` runs as a job and `run.py daily` as a cronjob every day at 06:00 (k8s/50-jobs.yaml). live_news.py runs as a deployment (k8s/40-streams.yaml).
 
-## 3. Create kafka topic (aka the log where records are stored)
-
-The topic name is market-data.
-
-```bash
-docker exec market-data-kafka /opt/kafka/bin/kafka-topics.sh --create --if-not-exists --topic market-data --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
-```
-
-## 4. Fetch data and publish to Kafka
-
-```bash
-python run_all.py
-```
-
-This fetches data from Yahoo Finance, FRED, and EIA, then publishes to Kafka.
-
-## 5. Verify Kafka messages
-
-```bash
-python verify_messages.py
-```
-
-## 6. Run Spark
-
-Return to parent directory:
-
-```bash
-cd ..
-```
-
-Run Spark consumer:
-
-```bash
-spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.6 consumer.py
-```
-Spark 3.5.6 with Scala 2.12. Kafka connector version must match installed Spark and Scala versions.
+The daily job sends 400 days and not only the new rows because some series are published late (gdp, cpi, weekly data) and the date of a row is not the day it was published. The days we already have are removed in spark.

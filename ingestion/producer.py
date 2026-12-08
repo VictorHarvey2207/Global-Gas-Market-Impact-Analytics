@@ -1,35 +1,41 @@
 import json
-from datetime import datetime
+from datetime import datetime, timezone
+
 from kafka import KafkaProducer
+
 from messify import messify, shuffle_buffer
 
-KAFKA_BOOTSTRAP_SERVERS = "localhost:9092"
-KAFKA_TOPIC = "market-data"
+producer = KafkaProducer(bootstrap_servers="kafka:9092",
+                         value_serializer=lambda record: json.dumps(record).encode("utf-8"))
 
-_buffer = []
+# the records wait here until send_all is called
+buffer = []
 
-def create_producer():
-    return KafkaProducer(bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS,value_serializer=lambda record: json.dumps(record).encode("utf-8"))
 
-def publish(producer, source, indicator, observation_date, value,
-            series_id=None, extra=None):
+def publish(source, indicator, date, value, series_id=None, unit=None, description=None):
+    # every field is sent as text, cleaning is done later in spark
     record = {
         "source": source,
         "indicator": indicator,
         "series_id": series_id,
-        "date": None if observation_date is None else str(observation_date),
+        "date": None if date is None else str(date),
         "value": None if value is None else str(value),
-        "ingested_at": datetime.utcnow().isoformat(),
+        "ingested_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
+        "unit": unit,
+        "description": description,
     }
-    if extra:
-        record.update(extra)
-    _buffer.extend(messify(record))
-    return True
 
-def drain(producer):
-    records = shuffle_buffer(list(_buffer))
-    _buffer.clear()
+    # add the mess on purpose
+    buffer.extend(messify(record))
+
+
+def send_all():
+    global buffer
+
+    # shuffle, then send everything to kafka
+    records = shuffle_buffer(buffer)
+    buffer = []
     for record in records:
-        producer.send(KAFKA_TOPIC, value=record)
-    print(f"Sent {len(records)} messages to Kafka (incl. injected duplicates)")
-    return len(records)
+        producer.send("market-data", value=record)
+    producer.flush()
+    print("sent", len(records), "messages to kafka (with the repeats)")
