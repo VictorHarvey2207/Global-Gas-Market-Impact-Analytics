@@ -2,5 +2,3 @@ kafka-python
 yfinance
 requests
 pandas
-python-dotenv
-
