@@ -1,0 +1,388 @@
+{
+  "status": "complete",
+  "champion": "baseline_no_change",
+  "fits": [
+    {
+      "model": "linear",
+      "stage": "validation"
+    },
+    {
+      "model": "random_forest",
+      "stage": "validation"
+    },
+    {
+      "model": "gradient_boosting",
+      "stage": "validation"
+    },
+    {
+      "model": "linear",
+      "stage": "test"
+    },
+    {
+      "model": "random_forest",
+      "stage": "test"
+    },
+    {
+      "model": "gradient_boosting",
+      "stage": "test"
+    }
+  ],
+  "importance_status": "N/A for baseline",
+  "coverage": {
+    "gas": {
+      "kept": true,
+      "reason": "mandatory_target",
+      "train_months": 100,
+      "train_observed": 100,
+      "train_missing": 0,
+      "observed_coverage": 1.0,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 144,
+      "train_available_before_fill": 100,
+      "train_available_after_fill": 100,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 0
+    },
+    "wti": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 100,
+      "train_missing": 0,
+      "observed_coverage": 1.0,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 144,
+      "train_available_before_fill": 100,
+      "train_available_after_fill": 100,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 1
+    },
+    "brent": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 100,
+      "train_missing": 0,
+      "observed_coverage": 1.0,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 144,
+      "train_available_before_fill": 100,
+      "train_available_after_fill": 100,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 1
+    },
+    "fed_funds": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 100,
+      "train_missing": 0,
+      "observed_coverage": 1.0,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 144,
+      "train_available_before_fill": 100,
+      "train_available_after_fill": 100,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 1
+    },
+    "yield_10y": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 100,
+      "train_missing": 0,
+      "observed_coverage": 1.0,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 144,
+      "train_available_before_fill": 100,
+      "train_available_after_fill": 100,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 1
+    },
+    "breakeven_10y": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 100,
+      "train_missing": 0,
+      "observed_coverage": 1.0,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 144,
+      "train_available_before_fill": 100,
+      "train_available_after_fill": 100,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 1
+    },
+    "unemployment": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 94,
+      "train_missing": 6,
+      "observed_coverage": 0.94,
+      "publication_lag_months": 1,
+      "observed_entire_calendar": 136,
+      "train_available_before_fill": 93,
+      "train_available_after_fill": 98,
+      "imputed_train": 5,
+      "imputed_all": 7,
+      "max_gap": 1
+    },
+    "cpi": {
+      "kept": true,
+      "reason": "coverage_met",
+      "train_months": 100,
+      "train_observed": 94,
+      "train_missing": 6,
+      "observed_coverage": 0.94,
+      "publication_lag_months": 1,
+      "observed_entire_calendar": 134,
+      "train_available_before_fill": 93,
+      "train_available_after_fill": 99,
+      "imputed_train": 6,
+      "imputed_all": 10,
+      "max_gap": 1
+    },
+    "sp500": {
+      "kept": false,
+      "reason": "below_train_coverage",
+      "train_months": 100,
+      "train_observed": 65,
+      "train_missing": 35,
+      "observed_coverage": 0.65,
+      "publication_lag_months": 0,
+      "observed_entire_calendar": 109,
+      "train_available_before_fill": 65,
+      "train_available_after_fill": 65,
+      "imputed_train": 0,
+      "imputed_all": 0,
+      "max_gap": 1
+    }
+  },
+  "imputation": [
+    {
+      "series": "unemployment",
+      "month": "2014-06-01",
+      "age_months": 1,
+      "observed_month": "2014-04-01"
+    },
+    {
+      "series": "unemployment",
+      "month": "2015-06-01",
+      "age_months": 1,
+      "observed_month": "2015-04-01"
+    },
+    {
+      "series": "unemployment",
+      "month": "2020-08-01",
+      "age_months": 1,
+      "observed_month": "2020-06-01"
+    },
+    {
+      "series": "unemployment",
+      "month": "2021-05-01",
+      "age_months": 1,
+      "observed_month": "2021-03-01"
+    },
+    {
+      "series": "unemployment",
+      "month": "2022-04-01",
+      "age_months": 1,
+      "observed_month": "2022-02-01"
+    },
+    {
+      "series": "unemployment",
+      "month": "2025-05-01",
+      "age_months": 1,
+      "observed_month": "2025-03-01"
+    },
+    {
+      "series": "unemployment",
+      "month": "2025-11-01",
+      "age_months": 1,
+      "observed_month": "2025-09-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2014-03-01",
+      "age_months": 1,
+      "observed_month": "2014-01-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2014-09-01",
+      "age_months": 1,
+      "observed_month": "2014-07-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2015-02-01",
+      "age_months": 1,
+      "observed_month": "2014-12-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2016-08-01",
+      "age_months": 1,
+      "observed_month": "2016-06-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2016-12-01",
+      "age_months": 1,
+      "observed_month": "2016-10-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2022-03-01",
+      "age_months": 1,
+      "observed_month": "2022-01-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2024-08-01",
+      "age_months": 1,
+      "observed_month": "2024-06-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2025-06-01",
+      "age_months": 1,
+      "observed_month": "2025-04-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2025-08-01",
+      "age_months": 1,
+      "observed_month": "2025-06-01"
+    },
+    {
+      "series": "cpi",
+      "month": "2025-11-01",
+      "age_months": 1,
+      "observed_month": "2025-09-01"
+    }
+  ],
+  "features": [
+    "gas_chg1",
+    "gas_chg3",
+    "gas_level",
+    "wti_chg1",
+    "wti_chg3",
+    "wti_level",
+    "brent_chg1",
+    "brent_chg3",
+    "brent_level",
+    "fed_funds_chg1",
+    "fed_funds_chg3",
+    "fed_funds_level",
+    "yield_10y_chg1",
+    "yield_10y_chg3",
+    "yield_10y_level",
+    "breakeven_10y_chg1",
+    "breakeven_10y_chg3",
+    "breakeven_10y_level",
+    "unemployment_chg1",
+    "unemployment_chg3",
+    "unemployment_level",
+    "cpi_chg1",
+    "cpi_chg3",
+    "cpi_level",
+    "gas_chg1_lag1",
+    "gas_chg1_lag2",
+    "gas_vs_ma12",
+    "month_sin",
+    "month_cos"
+  ],
+  "split_summary": {
+    "train": {
+      "first_target": "2014-02-01",
+      "last_target": "2022-05-01",
+      "scheduled": 100,
+      "n": 93,
+      "first_used": "2014-06-01",
+      "last_used": "2022-05-01",
+      "excluded": {
+        "invalid_base": 0,
+        "missing_actual": 0,
+        "invalid_return": 0,
+        "missing_feature": 7
+      }
+    },
+    "validation": {
+      "first_target": "2022-06-01",
+      "last_target": "2024-02-01",
+      "scheduled": 21,
+      "n": 21,
+      "first_used": "2022-06-01",
+      "last_used": "2024-02-01",
+      "excluded": {
+        "invalid_base": 0,
+        "missing_actual": 0,
+        "invalid_return": 0,
+        "missing_feature": 0
+      }
+    },
+    "test": {
+      "first_target": "2024-03-01",
+      "last_target": "2025-12-01",
+      "scheduled": 22,
+      "n": 22,
+      "first_used": "2024-03-01",
+      "last_used": "2025-12-01",
+      "excluded": {
+        "invalid_base": 0,
+        "missing_actual": 0,
+        "invalid_return": 0,
+        "missing_feature": 0
+      }
+    }
+  },
+  "boundaries": [
+    "2022-05-01",
+    "2024-02-01"
+  ],
+  "run_id": "m1-real",
+  "version": "M1",
+  "input_monthly_sha256": "790f1793153163599896eb451e1659f20562c3db42c14c39701c7a4d6d4befb2",
+  "main_sha": "6672e84702ba0d0f1a57e4be7aca273f33fd94f9",
+  "source": ".lab/runs/v0-real-a/monthly",
+  "as_of": "2026-01-01",
+  "anchor": "closed calendar month; cutoff month excluded; missing features may make forecast stale",
+  "coverage_threshold": 0.7,
+  "predictor_gap": 1,
+  "macro_lag": 1,
+  "config": {
+    "spark": "3.5.6",
+    "app_id": "local-1796842420753",
+    "scala": "2.12.18",
+    "java": "11.0.27",
+    "python": "3.8.10",
+    "master": "local[2]",
+    "packages": {
+      "numpy": "1.24.4",
+      "pymongo": "4.10.1",
+      "kafka-python": "2.2.15"
+    },
+    "conf": {
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "4",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.driver.memory": "2g",
+      "spark.scheduler.mode": null
+    }
+  },
+  "seed": 42,
+  "limitations": [
+    "monthly medians from one revised snapshot, no vintage data",
+    "macro publication lag assumed"
+  ],
+  "started_at": "2026-12-09T18:53:41.123148+00:00",
+  "runtime_seconds": 46.19009673100663
+}

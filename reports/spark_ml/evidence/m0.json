@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "version": "M0",
+  "main_sha": "6672e84702ba0d0f1a57e4be7aca273f33fd94f9",
+  "source_sha256": "d287acb820263a7a353827f9baf88ee5337faf21a514d5b64d95fb117db70742",
+  "monthly_file_sha256": "472dc76c6762f58270b744abbb415b2f041c5a7a2aff03ec62dfa5ed15d45862",
+  "runtime_seconds": 52.46971791895339,
+  "champion": "random_forest",
+  "features": [
+    "gas_chg1",
+    "gas_chg3",
+    "gas_level",
+    "wti_chg1",
+    "wti_chg3",
+    "wti_level",
+    "brent_chg1",
+    "brent_chg3",
+    "brent_level",
+    "fed_funds_chg1",
+    "fed_funds_chg3",
+    "fed_funds_level",
+    "yield_10y_chg1",
+    "yield_10y_chg3",
+    "yield_10y_level",
+    "breakeven_10y_chg1",
+    "breakeven_10y_chg3",
+    "breakeven_10y_level",
+    "unemployment_chg1",
+    "unemployment_chg3",
+    "unemployment_level",
+    "cpi_chg1",
+    "cpi_chg3",
+    "cpi_level",
+    "sp500_chg1",
+    "sp500_chg3",
+    "sp500_level",
+    "gas_chg1_lag1",
+    "gas_chg1_lag2",
+    "gas_vs_ma12",
+    "month_sin",
+    "month_cos"
+  ],
+  "n": [
+    73,
+    16,
+    16
+  ],
+  "config": {
+    "spark": "3.5.6",
+    "scala": "2.12.18",
+    "java": "11.0.27",
+    "python": "3.8.10",
+    "master": "local[2]",
+    "packages": {
+      "numpy": "1.24.4",
+      "pymongo": "4.10.1",
+      "kafka-python": "2.2.15"
+    },
+    "conf": {
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "4",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.driver.memory": "2g",
+      "spark.scheduler.mode": null
+    }
+  }
+}

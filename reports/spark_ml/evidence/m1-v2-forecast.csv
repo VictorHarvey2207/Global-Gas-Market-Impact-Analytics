@@ -1,0 +1,2 @@
+forecast_month,based_on_month,last_price,predicted_change,predicted_price,model,training_months,as_of,status,unit,run_id
+2026-01-01,2025-12-01,4.35,0.0,4.35,baseline_no_change,136,2026-01-01,forecast,USD/MMBtu,m1-v2-real

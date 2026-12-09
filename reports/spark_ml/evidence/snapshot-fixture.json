@@ -1,0 +1,26 @@
+{
+  "provenance": "synthetic labeled fixture",
+  "as_of": "2026-01-01",
+  "observation_cutoff": "2025-12-31",
+  "seed": 31,
+  "stress_clock": "2029-02-01",
+  "snapshot_id": "fixture",
+  "encoding": "UTF-8",
+  "count": 77,
+  "batches": [
+    72,
+    3,
+    2
+  ],
+  "payload_counts": {
+    "DFF": 7,
+    "PET.RWTC.D": 7,
+    "NG.RNGWHHD.D": 54,
+    "^GSPC": 6,
+    "OTHER": 1,
+    "invalid_json": 1,
+    "None": 1
+  },
+  "payload_sha256": "c26eaff76655d64788612c824d30290c621f903384a7e2a3462c0b18043424f9",
+  "fingerprint_policy": "Kafka offset order, uint64 big-endian byte length + payload"
+}

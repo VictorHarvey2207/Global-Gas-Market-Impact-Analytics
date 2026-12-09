@@ -1,0 +1,243 @@
+{
+  "provenance": "labeled synthetic fixture",
+  "recovery_tolerance": 0.00500001,
+  "eligible": "accepted + labeled + evaluated",
+  "versions": [
+    {
+      "version": "V1",
+      "recovery": {
+        "n": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "misses": []
+      },
+      "false_rejection": {
+        "n": 12,
+        "denominator": 56,
+        "rate": 0.21428571428571427,
+        "offsets": [
+          0,
+          4,
+          14,
+          18,
+          20,
+          31,
+          33,
+          37,
+          43,
+          45,
+          54,
+          64
+        ]
+      },
+      "exact_duplicate": {
+        "n": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "conflicting_group": {
+        "n": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "dispositions_by_kind": {
+        "valid": {
+          "sentinel": 12,
+          "not_evaluated": 8,
+          "normal": 28
+        },
+        "invalid_value": {
+          "missing_value": 4
+        },
+        "sentinel": {
+          "sentinel": 4
+        },
+        "recoverable": {
+          "normal": 6
+        },
+        "unknown_identifier": {
+          "not_evaluated": 1
+        },
+        "bad_timestamp": {
+          "not_evaluated": 1
+        },
+        "outlier": {
+          "outlier": 4
+        },
+        "multiple_errors": {
+          "bad_date": 1
+        },
+        "invalid_json": {
+          "bad_date": 1
+        },
+        "missing_identifier": {
+          "not_evaluated": 1
+        },
+        "unit_mismatch": {
+          "not_evaluated": 1
+        },
+        "exact_duplicate": {
+          "exact_duplicate": 1
+        },
+        "conflicting_duplicate": {
+          "conflicting_duplicate": 1
+        },
+        "clock_advance": {
+          "normal": 1
+        },
+        "late": {
+          "late_dropped": 1
+        },
+        "expired_key": {
+          "not_evaluated": 1
+        }
+      },
+      "outliers": {
+        "algorithm": "500d first accepted; causal ratio",
+        "eligible": 39,
+        "positives": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "false_flags": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_flag_rate": 0.0,
+        "e2e_recall": 1.0
+      }
+    },
+    {
+      "version": "V2",
+      "recovery": {
+        "n": 6,
+        "denominator": 6,
+        "rate": 1.0,
+        "misses": []
+      },
+      "false_rejection": {
+        "n": 1,
+        "denominator": 56,
+        "rate": 0.017857142857142856,
+        "offsets": [
+          57
+        ]
+      },
+      "exact_duplicate": {
+        "n": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "conflicting_group": {
+        "n": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "dispositions_by_kind": {
+        "valid": {
+          "not_evaluated": 21,
+          "normal": 26,
+          "conflicting_duplicate": 1
+        },
+        "invalid_value": {
+          "missing_value": 4
+        },
+        "sentinel": {
+          "sentinel": 3,
+          "not_evaluated": 1
+        },
+        "recoverable": {
+          "normal": 6
+        },
+        "unknown_identifier": {
+          "unknown_identifier": 1
+        },
+        "bad_timestamp": {
+          "bad_ingested_at": 1
+        },
+        "outlier": {
+          "outlier": 4
+        },
+        "multiple_errors": {
+          "bad_date": 1
+        },
+        "invalid_json": {
+          "invalid_json": 1
+        },
+        "missing_identifier": {
+          "missing_identifier": 1
+        },
+        "unit_mismatch": {
+          "unit_mismatch": 1
+        },
+        "exact_duplicate": {
+          "exact_duplicate": 1
+        },
+        "conflicting_duplicate": {
+          "conflicting_duplicate": 1
+        },
+        "clock_advance": {
+          "normal": 1
+        },
+        "late": {
+          "normal": 1
+        },
+        "expired_key": {
+          "exact_duplicate": 1
+        }
+      },
+      "outliers": {
+        "algorithm": "exact equality; quarantine conflicts; ratio",
+        "eligible": 37,
+        "positives": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "false_flags": [],
+        "missed": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_flag_rate": 0.0,
+        "e2e_recall": 1.0
+      }
+    }
+  ],
+  "outlier_ab": [
+    {
+      "algorithm": "ratio",
+      "eligible": 37,
+      "positives": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "false_flags": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_flag_rate": 0.0,
+      "e2e_recall": 1.0,
+      "seconds": 3.031229283020366,
+      "input_rows": 60
+    },
+    {
+      "algorithm": "mad",
+      "eligible": 37,
+      "positives": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "false_flags": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_flag_rate": 0.0,
+      "e2e_recall": 1.0,
+      "seconds": 1.4033062680391595,
+      "input_rows": 60
+    }
+  ]
+}

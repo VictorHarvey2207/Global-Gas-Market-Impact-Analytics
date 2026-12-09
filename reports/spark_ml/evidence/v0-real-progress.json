@@ -1,0 +1,398 @@
+[
+  {
+    "batch": 0,
+    "start": 0,
+    "end_exclusive": 22857,
+    "seconds": 22.237773842003662,
+    "progress": {
+      "clean": [
+        {
+          "id": "9b7137aa-3df8-4a63-907d-b1653702c889",
+          "runId": "b7c64a72-8a15-44a5-8540-a74674a66b88",
+          "name": null,
+          "timestamp": "2026-12-09T18:42:08.457Z",
+          "batchId": 0,
+          "numInputRows": 22857,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 1724.5359891353555,
+          "durationMs": {
+            "addBatch": 11805,
+            "commitOffsets": 175,
+            "getBatch": 60,
+            "latestOffset": 71,
+            "queryPlanning": 863,
+            "triggerExecution": 13254,
+            "walCommit": 239
+          },
+          "eventTime": {
+            "avg": "2025-12-31T15:00:00.000Z",
+            "max": "2025-12-31T15:00:00.000Z",
+            "min": "2025-12-31T15:00:00.000Z",
+            "watermark": "1970-01-01T00:00:00.000Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "dedupeWithinWatermark",
+              "numRowsTotal": 20579,
+              "numRowsUpdated": 20579,
+              "allUpdatesTimeMs": 826,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 3,
+              "commitTimeMs": 906,
+              "memoryUsedBytes": 4782040,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 0,
+                "loadedMapCacheMissCount": 0,
+                "numDroppedDuplicateRows": 795,
+                "stateOnCurrentVersionSizeBytes": 4781464
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[ggmtest_v0_real_a]]",
+              "startOffset": null,
+              "endOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "latestOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "numInputRows": 22857,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 1724.5359891353555,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "FileSink[/work/.lab/runs/v0-real-a/clean]",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "id": "9b7137aa-3df8-4a63-907d-b1653702c889",
+          "runId": "b7c64a72-8a15-44a5-8540-a74674a66b88",
+          "name": null,
+          "timestamp": "2026-12-09T18:42:21.713Z",
+          "batchId": 1,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 2945,
+            "commitOffsets": 224,
+            "getBatch": 0,
+            "latestOffset": 1,
+            "queryPlanning": 21,
+            "triggerExecution": 3401,
+            "walCommit": 206
+          },
+          "eventTime": {
+            "watermark": "2024-08-18T15:00:00.000Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "dedupeWithinWatermark",
+              "numRowsTotal": 20579,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 38,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 7,
+              "commitTimeMs": 854,
+              "memoryUsedBytes": 9805544,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 4,
+                "loadedMapCacheMissCount": 0,
+                "numDroppedDuplicateRows": 0,
+                "stateOnCurrentVersionSizeBytes": 5029016
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[ggmtest_v0_real_a]]",
+              "startOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "endOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "latestOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "FileSink[/work/.lab/runs/v0-real-a/clean]",
+            "numOutputRows": -1
+          }
+        }
+      ],
+      "bad": [
+        {
+          "id": "5b9d2a89-e93b-4d12-b626-74228d29ba4e",
+          "runId": "72ed57be-7837-4ea5-b5b6-7e9611020c50",
+          "name": null,
+          "timestamp": "2026-12-09T18:42:08.464Z",
+          "batchId": 0,
+          "numInputRows": 22857,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 2187.9008327749593,
+          "durationMs": {
+            "addBatch": 8821,
+            "commitOffsets": 382,
+            "getBatch": 61,
+            "latestOffset": 70,
+            "queryPlanning": 839,
+            "triggerExecution": 10447,
+            "walCommit": 239
+          },
+          "stateOperators": [],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[ggmtest_v0_real_a]]",
+              "startOffset": null,
+              "endOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "latestOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "numInputRows": 22857,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 2187.9008327749593,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "FileSink[/work/.lab/runs/v0-real-a/quarantine]",
+            "numOutputRows": -1
+          }
+        }
+      ],
+      "monthly": [
+        {
+          "id": "e3d24cdd-214d-4e54-89b0-ae152adab654",
+          "runId": "6d47fc4b-c7a4-4df4-a278-d22058a88f35",
+          "name": null,
+          "timestamp": "2026-12-09T18:42:08.642Z",
+          "batchId": 0,
+          "numInputRows": 22857,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 1413.1066460587326,
+          "durationMs": {
+            "addBatch": 14875,
+            "commitOffsets": 213,
+            "getBatch": 107,
+            "latestOffset": 58,
+            "queryPlanning": 612,
+            "triggerExecution": 16175,
+            "walCommit": 288
+          },
+          "eventTime": {
+            "avg": "2025-12-31T15:00:00.000Z",
+            "max": "2025-12-31T15:00:00.000Z",
+            "min": "2025-12-31T15:00:00.000Z",
+            "watermark": "1970-01-01T00:00:00.000Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 1243,
+              "numRowsUpdated": 1243,
+              "allUpdatesTimeMs": 316,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 546,
+              "memoryUsedBytes": 780040,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 0,
+                "loadedMapCacheMissCount": 0,
+                "stateOnCurrentVersionSizeBytes": 779464
+              }
+            },
+            {
+              "operatorName": "dedupeWithinWatermark",
+              "numRowsTotal": 20579,
+              "numRowsUpdated": 20579,
+              "allUpdatesTimeMs": 730,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 3,
+              "commitTimeMs": 658,
+              "memoryUsedBytes": 4782040,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 0,
+                "loadedMapCacheMissCount": 0,
+                "numDroppedDuplicateRows": 795,
+                "stateOnCurrentVersionSizeBytes": 4781464
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[ggmtest_v0_real_a]]",
+              "startOffset": null,
+              "endOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "latestOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "numInputRows": 22857,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 1413.1066460587326,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        },
+        {
+          "id": "e3d24cdd-214d-4e54-89b0-ae152adab654",
+          "runId": "6d47fc4b-c7a4-4df4-a278-d22058a88f35",
+          "name": null,
+          "timestamp": "2026-12-09T18:42:24.818Z",
+          "batchId": 1,
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "durationMs": {
+            "addBatch": 1090,
+            "commitOffsets": 378,
+            "getBatch": 0,
+            "latestOffset": 1,
+            "queryPlanning": 32,
+            "triggerExecution": 1720,
+            "walCommit": 217
+          },
+          "eventTime": {
+            "watermark": "2024-08-18T15:00:00.000Z"
+          },
+          "stateOperators": [
+            {
+              "operatorName": "stateStoreSave",
+              "numRowsTotal": 1243,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 0,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 736,
+              "memoryUsedBytes": 1283360,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 8,
+                "loadedMapCacheMissCount": 0,
+                "stateOnCurrentVersionSizeBytes": 759720
+              }
+            },
+            {
+              "operatorName": "dedupeWithinWatermark",
+              "numRowsTotal": 20579,
+              "numRowsUpdated": 0,
+              "allUpdatesTimeMs": 142,
+              "numRowsRemoved": 0,
+              "allRemovalsTimeMs": 0,
+              "commitTimeMs": 653,
+              "memoryUsedBytes": 9805544,
+              "numRowsDroppedByWatermark": 0,
+              "numShufflePartitions": 4,
+              "numStateStoreInstances": 4,
+              "customMetrics": {
+                "loadedMapCacheHitCount": 4,
+                "loadedMapCacheMissCount": 0,
+                "numDroppedDuplicateRows": 0,
+                "stateOnCurrentVersionSizeBytes": 5029016
+              }
+            }
+          ],
+          "sources": [
+            {
+              "description": "KafkaV2[Subscribe[ggmtest_v0_real_a]]",
+              "startOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "endOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "latestOffset": {
+                "ggmtest_v0_real_a": {
+                  "0": 22857
+                }
+              },
+              "numInputRows": 0,
+              "inputRowsPerSecond": 0.0,
+              "processedRowsPerSecond": 0.0,
+              "metrics": {
+                "avgOffsetsBehindLatest": "0.0",
+                "maxOffsetsBehindLatest": "0",
+                "minOffsetsBehindLatest": "0"
+              }
+            }
+          ],
+          "sink": {
+            "description": "ForeachBatchSink",
+            "numOutputRows": -1
+          }
+        }
+      ]
+    }
+  }
+]

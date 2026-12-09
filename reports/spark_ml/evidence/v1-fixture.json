@@ -1,0 +1,761 @@
+{
+  "status": "complete",
+  "version": "V1",
+  "schema_version": "V1",
+  "snapshot": {
+    "provenance": "synthetic labeled fixture",
+    "as_of": "2026-01-01",
+    "observation_cutoff": "2025-12-31",
+    "seed": 31,
+    "stress_clock": "2029-02-01",
+    "snapshot_id": "fixture",
+    "encoding": "UTF-8",
+    "count": 77,
+    "batches": [
+      72,
+      3,
+      2
+    ],
+    "payload_counts": {
+      "DFF": 7,
+      "PET.RWTC.D": 7,
+      "NG.RNGWHHD.D": 54,
+      "^GSPC": 6,
+      "OTHER": 1,
+      "invalid_json": 1,
+      "None": 1
+    },
+    "payload_sha256": "c26eaff76655d64788612c824d30290c621f903384a7e2a3462c0b18043424f9",
+    "fingerprint_policy": "Kafka offset order, uint64 big-endian byte length + payload"
+  },
+  "policy": "500d first accepted; causal ratio",
+  "catalog_version": "main",
+  "code_sha256": {
+    "v1.py": "d64fee473f392508fa94039fc8669523010666d8cc75109438a0317eee5f107d",
+    "quality.py": "9d4576ff07714666d92119a1d13ea4acfd51cc379269f43c94f36ec6b4f2617e"
+  },
+  "config": {
+    "spark": "3.5.6",
+    "scala": "2.12.18",
+    "java": "11.0.27",
+    "python": "3.8.10",
+    "master": "local[2]",
+    "packages": {
+      "numpy": "1.24.4",
+      "pymongo": "4.10.1",
+      "kafka-python": "2.2.15"
+    },
+    "conf": {
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "4",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.driver.memory": "2g",
+      "spark.scheduler.mode": null
+    }
+  },
+  "metrics": {
+    "1_raw_rows": 77,
+    "2_rejected_bad_date": 2,
+    "3_rejected_missing_value": 4,
+    "4_rejected_sentinel": 16,
+    "5_rejected_duplicate": 2,
+    "6_clean_rows": 52,
+    "7_outliers_flagged": 4,
+    "8_monthly_rows": 7,
+    "audit_rows": 3,
+    "quarantined": 22,
+    "outlier": 4,
+    "not_evaluated": 13,
+    "normal": 35,
+    "exact_duplicate": 1,
+    "late_dropped": 1,
+    "conflicting_duplicate": 1,
+    "distinct_indicator_spellings_raw": 5,
+    "distinct_indicators_clean": 5
+  },
+  "checks": [
+    {
+      "check": "raw_identity_accounting",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0,
+      "scope": "all",
+      "detail": ""
+    },
+    {
+      "check": "all_dispositions_known",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0,
+      "scope": "all",
+      "detail": ""
+    },
+    {
+      "check": "legacy_monthly_parity",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0,
+      "scope": "all",
+      "detail": ""
+    },
+    {
+      "check": "monthly_used_count",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0,
+      "scope": "all",
+      "detail": ""
+    },
+    {
+      "check": "finite_accepted",
+      "status": "PASS",
+      "expected": 0,
+      "observed": 0,
+      "scope": "all",
+      "detail": ""
+    }
+  ],
+  "timings_seconds": {
+    "silver/observations": 6.714284324028995,
+    "silver/quarantine": 1.96771959902253,
+    "silver/duplicate_audit": 5.975000367034227,
+    "gold/monthly": 1.5528163229464553,
+    "processing": 33.002179126953706
+  },
+  "backend": "local Parquet",
+  "as_of": "2026-01-01",
+  "optimized": true,
+  "completed_at": "2026-12-09T18:46:54.813949+00:00",
+  "datasets": {
+    "silver/observations": {
+      "files": 4,
+      "bytes": 27955,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "obs_date",
+            "type": "date",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "ingested_at",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "ingested_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {
+              "spark.watermarkDelayMs": 43200000000
+            }
+          },
+          {
+            "name": "indicator_key",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "partition",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "offset",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "timestamp",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "series_key",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "native_frequency",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "history_count",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "rolling_median",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "rolling_mad",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "outlier_reason",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "is_outlier",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "outlier_status",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "outlier_method",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "snapshot_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "rows": 52
+    },
+    "silver/quarantine": {
+      "files": 1,
+      "bytes": 6425,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "topic",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "partition",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "offset",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "ingested_at",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "reject_reason",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "obs_date",
+            "type": "date",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator_key",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "value_num",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "timestamp",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "payload",
+            "type": "binary",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "snapshot_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "rows": 22
+    },
+    "silver/duplicate_audit": {
+      "files": 1,
+      "bytes": 11146,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "topic",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "partition",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "offset",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "ingested_at",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "timestamp",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator_raw",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator_key",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "obs_date",
+            "type": "date",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "ingested_ts",
+            "type": "timestamp",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "value_num",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "reject_reason",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "payload",
+            "type": "binary",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "batch",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "low",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "high",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "watermark",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "late_total",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "duplicate_total",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "winner_topic",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "winner_partition",
+            "type": "integer",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "winner_offset",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "winner_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "winner_batch",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "audit_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "snapshot_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "rows": 3
+    },
+    "gold/monthly": {
+      "files": 4,
+      "bytes": 23631,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "series_key",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "series_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "indicator",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "month",
+            "type": "date",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "native_frequency",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "median_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "min_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "max_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "n_obs",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "avg_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "min_inlier",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "max_inlier",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "n_outliers",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "n_not_evaluated",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "n_used",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "first_obs",
+            "type": "date",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "last_obs",
+            "type": "date",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "aggregation_method",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "is_closed_month",
+            "type": "boolean",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "snapshot_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "rows": 7
+    }
+  }
+}

@@ -1,0 +1,2 @@
+forecast_month,based_on_month,last_price,predicted_change,predicted_price,model,training_months
+2026-01-01,2025-12-01,4.35,0.026572660392811184,4.465591072708728,random_forest,105

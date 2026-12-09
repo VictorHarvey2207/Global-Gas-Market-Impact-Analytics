@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "verified": [
+    "2 raw snapshot fingerprints with V0/V1 parity",
+    "legacy monthly full key and value equality on both snapshots",
+    "fixture sentinel and winner outcomes",
+    "watermark late and expired key reacceptance",
+    "raw malformed payload retention",
+    "M1 regression result and empty importance",
+    "22 common observed target months across four methods"
+  ],
+  "common_prediction_rows": 176,
+  "scope": "immutable lab output inspection"
+}
