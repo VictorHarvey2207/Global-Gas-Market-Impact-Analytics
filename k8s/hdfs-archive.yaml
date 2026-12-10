@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: hdfs-archive, namespace: market-data}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: hdfs-archive}}
+  template:
+    metadata: {labels: {app: hdfs-archive}}
+    spec:
+      containers:
+        - name: archive
+          image: market-data/spark:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/opt/spark/bin/spark-submit", "--master", "local[1]",
+                    "--driver-memory", "1g", "--conf", "spark.jars.ivy=/tmp/.ivy",
+                    "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.6",
+                    "/storage/consumer.py"]
+          resources: {requests: {memory: 1Gi}, limits: {memory: 2Gi}}
+          volumeMounts: [{name: scripts, mountPath: /storage, readOnly: true}]
+      volumes:
+        - name: scripts
+          configMap: {name: hdfs-scripts}
