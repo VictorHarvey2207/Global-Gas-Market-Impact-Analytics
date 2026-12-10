@@ -60,7 +60,7 @@ kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create -
 
 ```
 kubectl apply -f k8s/streams.yaml
-kubectl create -f k8s/50-jobs.yaml
+kubectl create -f k8s/jobs.yaml
 ```
 
 The ingestion job takes about 4 minutes. After that the cronjob ingestion-daily keeps the prices up to date by itself. To try it now:
