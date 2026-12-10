@@ -59,7 +59,7 @@ kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create -
 ## 4. Start the streams and load the history
 
 ```
-kubectl apply -f k8s/40-streams.yaml
+kubectl apply -f k8s/streams.yaml
 kubectl create -f k8s/50-jobs.yaml
 ```
 
