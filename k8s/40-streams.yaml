@@ -1,0 +1,56 @@
+# these run all the time, so they are deployments
+# spark-clean: kafka market-data -> clean + bad rows in hdfs, monthly medians in mongo
+# live-news: gdelt news -> kafka live-news
+# spark-news: kafka live-news -> counts and headlines in mongo
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: live-news, namespace: market-data}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: live-news}}
+  template:
+    metadata: {labels: {app: live-news}}
+    spec:
+      containers:
+        - name: live-news
+          image: market-data/ingestion:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "live_news.py"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: spark-news, namespace: market-data}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}   # never two copies sharing one checkpoint
+  selector: {matchLabels: {app: spark-news}}
+  template:
+    metadata: {labels: {app: spark-news}}
+    spec:
+      containers:
+        - name: spark-news
+          image: market-data/spark:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/opt/spark/bin/spark-submit", "--master", "local[2]",
+                    "--conf", "spark.jars.ivy=/tmp/.ivy",
+                    "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.6", "/app/stream_news.py"]
+          resources: {requests: {memory: 1Gi}, limits: {memory: 3Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: spark-clean, namespace: market-data}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}   # never two copies sharing one checkpoint
+  selector: {matchLabels: {app: spark-clean}}
+  template:
+    metadata: {labels: {app: spark-clean}}
+    spec:
+      containers:
+        - name: spark-clean
+          image: market-data/spark:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/opt/spark/bin/spark-submit", "--master", "local[2]", "--driver-memory", "2g",
+                    "--conf", "spark.jars.ivy=/tmp/.ivy",
+                    "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.6", "/app/stream_clean.py"]
+          resources: {requests: {memory: 1Gi}, limits: {memory: 3Gi}}
