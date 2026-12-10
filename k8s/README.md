@@ -45,7 +45,7 @@ You only do this again when you change the code, because the code is inside the 
 ## 3. Start the services
 
 ```
-kubectl apply -f k8s/namespace.yaml -f k8s/kafka.yaml -f k8s/20-hdfs.yaml -f k8s/30-mongodb.yaml
+kubectl apply -f k8s/namespace.yaml -f k8s/kafka.yaml -f k8s/hdfs.yaml -f k8s/30-mongodb.yaml
 kubectl -n market-data get pods
 ```
 
