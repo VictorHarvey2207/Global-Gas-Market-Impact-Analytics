@@ -93,7 +93,7 @@ If it runs too early it fails with "no monthly data", just run it again later.
 Then the dashboard:
 
 ```
-kubectl apply -f k8s/70-dashboard.yaml
+kubectl apply -f k8s/dashboard.yaml
 kubectl -n market-data port-forward svc/dashboard 8501:80
 ```
 
