@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: mongodb-retention, namespace: market-data}
+spec:
+  schedule: "0 3 * * *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: retention
+              image: market-data/spark:latest
+              imagePullPolicy: IfNotPresent
+              command: ["/opt/spark/bin/spark-submit", "--master", "local[1]",
+                        "--driver-memory", "1g", "/storage/publish_snapshot.py"]
+              env:
+                - {name: NEWS_KEEP_DAYS, value: "7"}
+              resources: {requests: {memory: 1Gi}, limits: {memory: 2Gi}}
+              volumeMounts: [{name: scripts, mountPath: /storage, readOnly: true}]
+          volumes:
+            - name: scripts
+              configMap: {name: mongodb-scripts}
