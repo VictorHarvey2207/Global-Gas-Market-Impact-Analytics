@@ -13,6 +13,6 @@ These files get the data and send it to kafka.
 
 The messy data is on purpose, the professor wants us to clean it. The mess is always the same because the random seed is fixed.
 
-On kubernetes `run.py history` runs as a job and `run.py daily` as a cronjob every day at 06:00 (k8s/50-jobs.yaml). live_news.py runs as a deployment (k8s/40-streams.yaml).
+On kubernetes `run.py history` runs as a job and `run.py daily` as a cronjob every day at 06:00 (k8s/50-jobs.yaml). live_news.py runs as a deployment (k8s/streams.yaml).
 
 The daily job sends 400 days and not only the new rows because some series are published late (gdp, cpi, weekly data) and the date of a row is not the day it was published. The days we already have are removed in spark.
