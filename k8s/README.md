@@ -83,7 +83,7 @@ kubectl -n market-data logs deploy/spark-news
 When spark-clean has finished the history (its log stops changing), train the forecast:
 
 ```
-kubectl apply -f k8s/60-predict.yaml
+kubectl apply -f k8s/predict.yaml
 kubectl -n market-data create job --from=cronjob/spark-predict predict-now
 kubectl -n market-data logs job/predict-now
 ```
