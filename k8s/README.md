@@ -2,7 +2,7 @@
 
 Everything runs in the namespace market-data.
 
-- kafka, namenode, datanode, mongodb : the services (10-kafka, 20-hdfs, 30-mongodb)
+- kafka, namenode, datanode, mongodb : the services (10-kafka, hdfs, 30-mongodb)
 - spark-clean, live-news, spark-news : run all the time (40-streams)
 - ingestion : a job that loads the full history once (50-jobs)
 - ingestion-daily : a cronjob that sends the last 400 days every day at 06:00 (50-jobs)
@@ -45,7 +45,7 @@ You only do this again when you change the code, because the code is inside the 
 ## 3. Start the services
 
 ```
-kubectl apply -f k8s/00-namespace.yaml -f k8s/10-kafka.yaml -f k8s/20-hdfs.yaml -f k8s/30-mongodb.yaml
+kubectl apply -f k8s/00-namespace.yaml -f k8s/10-kafka.yaml -f k8s/hdfs.yaml -f k8s/30-mongodb.yaml
 kubectl -n market-data get pods
 ```
 
