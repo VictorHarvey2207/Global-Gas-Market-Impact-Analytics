@@ -1,0 +1,6 @@
+26/12/09 18:42:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/09 18:42:42 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/09 18:42:43 WARN SparkSession: Using an existing Spark session; only runtime SQL configurations will take effect.
+105 usable months: train 73 validation 16 test 16
+best model on validation: random_forest
+|forecast_month|based_on_month|last_price|predicted_change    |predicted_price  |model        |training_months|

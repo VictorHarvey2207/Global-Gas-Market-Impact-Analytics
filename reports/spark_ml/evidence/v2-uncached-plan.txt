@@ -1,0 +1,556 @@
+classified
+== Physical Plan ==
+AdaptiveSparkPlan (52)
++- Union (51)
+   :- Project (30)
+   :  +- Project (29)
+   :     +- Project (28)
+   :        +- Window (27)
+   :           +- Project (26)
+   :              +- Window (25)
+   :                 +- Project (24)
+   :                    +- Window (23)
+   :                       +- Sort (22)
+   :                          +- Exchange (21)
+   :                             +- Project (20)
+   :                                +- Project (19)
+   :                                   +- Filter (18)
+   :                                      +- BroadcastHashJoin LeftOuter BuildRight (17)
+   :                                         :- Project (13)
+   :                                         :  +- Project (12)
+   :                                         :     +- Project (11)
+   :                                         :        +- Filter (10)
+   :                                         :           +- Window (9)
+   :                                         :              +- WindowGroupLimit (8)
+   :                                         :                 +- Sort (7)
+   :                                         :                    +- Project (6)
+   :                                         :                       +- Window (5)
+   :                                         :                          +- Sort (4)
+   :                                         :                             +- Exchange (3)
+   :                                         :                                +- Project (2)
+   :                                         :                                   +- Scan parquet  (1)
+   :                                         +- BroadcastExchange (16)
+   :                                            +- Filter (15)
+   :                                               +- Scan ExistingRDD (14)
+   +- Project (50)
+      +- Project (49)
+         +- Filter (48)
+            +- BroadcastHashJoin LeftOuter BuildRight (47)
+               :- Project (43)
+               :  +- Project (42)
+               :     +- Project (41)
+               :        +- Filter (40)
+               :           +- Window (39)
+               :              +- WindowGroupLimit (38)
+               :                 +- Sort (37)
+               :                    +- Project (36)
+               :                       +- Window (35)
+               :                          +- Sort (34)
+               :                             +- Exchange (33)
+               :                                +- Project (32)
+               :                                   +- Scan parquet  (31)
+               +- BroadcastExchange (46)
+                  +- Filter (45)
+                     +- Scan ExistingRDD (44)
+
+
+(1) Scan parquet
+Output [6]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5]
+Batched: true
+Location: MetadataLogFileIndex [/work/.lab/runs/v0-real-a/raw]
+ReadSchema: struct<snapshot_id:string,payload:binary,topic:string,partition:int,offset:bigint,kafka_timestamp:timestamp>
+
+(2) Project
+Output [7]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, coalesce(sha2(payload#1, 256), tombstone) AS _signature#36]
+Input [6]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5]
+
+(3) Exchange
+Input [7]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36]
+Arguments: hashpartitioning(topic#2, partition#3, offset#4L, 4), ENSURE_REQUIREMENTS, [plan_id=166]
+
+(4) Sort
+Input [7]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36]
+Arguments: [topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST], false, 0
+
+(5) Window
+Input [7]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36]
+Arguments: [count(1) windowspecdefinition(topic#2, partition#3, offset#4L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#47L, min(_signature#36) windowspecdefinition(topic#2, partition#3, offset#4L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#59, max(_signature#36) windowspecdefinition(topic#2, partition#3, offset#4L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#60], [topic#2, partition#3, offset#4L]
+
+(6) Project
+Output [9]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, (_we0#47L - 1) AS transport_replays#46L, NOT (_we0#59 = _we1#60) AS transport_conflict#58]
+Input [10]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, _we0#47L, _we0#59, _we1#60]
+
+(7) Sort
+Input [9]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_replays#46L, transport_conflict#58]
+Arguments: [topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST, kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], false, 0
+
+(8) WindowGroupLimit
+Input [9]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_replays#46L, transport_conflict#58]
+Arguments: [topic#2, partition#3, offset#4L], [kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], row_number(), 1, Final
+
+(9) Window
+Input [9]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_replays#46L, transport_conflict#58]
+Arguments: [row_number() windowspecdefinition(topic#2, partition#3, offset#4L, kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _row#71], [topic#2, partition#3, offset#4L], [kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST]
+
+(10) Filter
+Input [10]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_replays#46L, transport_conflict#58, _row#71]
+Condition : (_row#71 = 1)
+
+(11) Project
+Output [9]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, from_json(StructField(source,StringType,true), StructField(series_id,StringType,true), StructField(indicator,StringType,true), StructField(date,StringType,true), StructField(value,StringType,true), StructField(ingested_at,StringType,true), StructField(unit,StringType,true), StructField(description,StringType,true), StructField(_bad_json,StringType,true), (columnNameOfCorruptRecord,_bad_json), cast(payload#1 as string), Some(UTC)) AS d#90]
+Input [10]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_replays#46L, transport_conflict#58, _row#71]
+
+(12) Project
+Output [16]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, d#90.source AS source_raw#100, trim(d#90.indicator, None) AS indicator_raw#101, upper(trim(d#90.series_id, None)) AS series_id#102, trim(d#90.unit, None) AS unit_raw#103, d#90.date AS date_raw#104, d#90.value AS value_raw#105, regexp_replace(lower(trim(d#90.source, None)), _api$, , 1) AS source#127]
+Input [9]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90]
+
+(13) Project
+Output [20]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, regexp_replace(lower(regexp_replace(indicator_raw#101, &, and, 1)), [^a-z0-9], , 1) AS indicator_key#144, coalesce(cast(gettimestamp(trim(date_raw#104, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), MM/dd/yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyy/MM/dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), dd-MMM-yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyyMMdd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), dd.MM.yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), MMMM dd, yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyy-MM, TimestampType, Some(UTC), false) as date)) AS obs_date#162, try_cast(d#90.ingested_at as timestamp) AS ingested_ts#181, try_cast(regexp_replace(value_raw#105, [,$%\s], , 1) as double) AS value#202]
+Input [16]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127]
+
+(14) Scan ExistingRDD
+Output [12]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+Arguments: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23], MapPartitionsRDD[6] at applySchemaToPythonRDD at <unknown>:0, ExistingRDD, UnknownPartitioning(0)
+
+(15) Filter
+Input [12]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+Condition : (isnotnull(source#12) AND isnotnull(series_id#13))
+
+(16) BroadcastExchange
+Input [12]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false], input[1, string, false]),false), [plan_id=180]
+
+(17) BroadcastHashJoin
+Left keys [2]: [source#127, series_id#102]
+Right keys [2]: [source#12, series_id#13]
+Join type: LeftOuter
+Join condition: (NOT (source#127 = yfinance) OR (indicator_key#144 = catalog_name_key#16))
+
+(18) Filter
+Input [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+Condition : CASE WHEN transport_conflict#58 THEN false ELSE CASE WHEN (size(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#14) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#14), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#17)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#22 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#19 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#19 = volume) AND (value#202 < 0.0))) OR ((value_kind#19 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#492), lambda x_0#492, false))), true) > 0) THEN isnull(element_at(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#14) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#14), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#17)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#22 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#19 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#19 = volume) AND (value#202 < 0.0))) OR ((value_kind#19 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#493), lambda x_0#493, false))), 1, None, false)) ELSE true END END
+
+(19) Project
+Output [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, CASE WHEN isnotnull(measure#14) THEN to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#14), Some(UTC)) END AS series_key#317, display_name#15 AS indicator#349, canonical_unit#17 AS unit#382, CASE WHEN (native_frequency#18 = monthly) THEN trunc(obs_date#162, month) WHEN (native_frequency#18 = quarterly) THEN trunc(obs_date#162, quarter) ELSE obs_date#162 END AS period#416]
+Input [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+
+(20) Project
+Output [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN isnull(series_key#317) THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#17)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#22 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#19 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#19 = volume) AND (value#202 < 0.0))) OR ((value_kind#19 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#453), lambda x_0#453, false))) AS validation_reasons#451, CASE WHEN ((value#202 = 0.0) AND (value_kind#19 = price)) THEN zero_price_review END AS value_warning#530]
+Input [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416]
+
+(21) Exchange
+Input [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530]
+Arguments: hashpartitioning(series_key#317, period#416, 4), ENSURE_REQUIREMENTS, [plan_id=226]
+
+(22) Sort
+Input [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530]
+Arguments: [series_key#317 ASC NULLS FIRST, period#416 ASC NULLS FIRST, kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST], false, 0
+
+(23) Window
+Input [32]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530]
+Arguments: [row_number() windowspecdefinition(series_key#317, period#416, kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rank#637], [series_key#317, period#416], [kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST]
+
+(24) Project
+Output [34]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, struct(topic, topic#2, partition, partition#3, offset, offset#4L) AS _w0#673]
+Input [33]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637]
+
+(25) Window
+Input [34]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, _w0#673]
+Arguments: [first(_w0#673, true) windowspecdefinition(series_key#317, period#416, kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST, specifiedwindowframe(RangeFrame, unboundedpreceding$(), currentrow$())) AS winner#672], [series_key#317, period#416], [kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST]
+
+(26) Project
+Output [34]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, winner#672]
+Input [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, _w0#673, winner#672]
+
+(27) Window
+Input [34]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, winner#672]
+Arguments: [min(value#202) windowspecdefinition(series_key#317, period#416, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#712, max(value#202) windowspecdefinition(series_key#317, period#416, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#713], [series_key#317, period#416]
+
+(28) Project
+Output [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, winner#672, NOT (_we0#712 = _we1#713) AS group_conflict#711]
+Input [36]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, winner#672, _we0#712, _we1#713]
+
+(29) Project
+Output [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, CASE WHEN group_conflict#711 THEN conflicting_duplicate WHEN (_rank#637 > 1) THEN exact_duplicate END AS reject_reason#750, value_warning#530, winner#672, group_conflict#711]
+Input [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, value_warning#530, _rank#637, winner#672, group_conflict#711]
+
+(30) Project
+Output [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, reject_reason#750, value_warning#530, CASE WHEN (reject_reason#750 = exact_duplicate) THEN winner#672 END AS winner#787, group_conflict#711]
+Input [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, reject_reason#750, value_warning#530, winner#672, group_conflict#711]
+
+(31) Scan parquet
+Output [6]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864]
+Batched: true
+Location: MetadataLogFileIndex [/work/.lab/runs/v0-real-a/raw]
+ReadSchema: struct<snapshot_id:string,payload:binary,topic:string,partition:int,offset:bigint,kafka_timestamp:timestamp>
+
+(32) Project
+Output [7]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, coalesce(sha2(payload#860, 256), tombstone) AS _signature#36]
+Input [6]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864]
+
+(33) Exchange
+Input [7]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36]
+Arguments: hashpartitioning(topic#861, partition#862, offset#863L, 4), ENSURE_REQUIREMENTS, [plan_id=196]
+
+(34) Sort
+Input [7]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36]
+Arguments: [topic#861 ASC NULLS FIRST, partition#862 ASC NULLS FIRST, offset#863L ASC NULLS FIRST], false, 0
+
+(35) Window
+Input [7]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36]
+Arguments: [count(1) windowspecdefinition(topic#861, partition#862, offset#863L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#47L, min(_signature#36) windowspecdefinition(topic#861, partition#862, offset#863L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#59, max(_signature#36) windowspecdefinition(topic#861, partition#862, offset#863L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#60], [topic#861, partition#862, offset#863L]
+
+(36) Project
+Output [9]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, (_we0#47L - 1) AS transport_replays#46L, NOT (_we0#59 = _we1#60) AS transport_conflict#58]
+Input [10]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, _we0#47L, _we0#59, _we1#60]
+
+(37) Sort
+Input [9]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_replays#46L, transport_conflict#58]
+Arguments: [topic#861 ASC NULLS FIRST, partition#862 ASC NULLS FIRST, offset#863L ASC NULLS FIRST, kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], false, 0
+
+(38) WindowGroupLimit
+Input [9]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_replays#46L, transport_conflict#58]
+Arguments: [topic#861, partition#862, offset#863L], [kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], row_number(), 1, Final
+
+(39) Window
+Input [9]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_replays#46L, transport_conflict#58]
+Arguments: [row_number() windowspecdefinition(topic#861, partition#862, offset#863L, kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _row#71], [topic#861, partition#862, offset#863L], [kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST]
+
+(40) Filter
+Input [10]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_replays#46L, transport_conflict#58, _row#71]
+Condition : (_row#71 = 1)
+
+(41) Project
+Output [9]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, from_json(StructField(source,StringType,true), StructField(series_id,StringType,true), StructField(indicator,StringType,true), StructField(date,StringType,true), StructField(value,StringType,true), StructField(ingested_at,StringType,true), StructField(unit,StringType,true), StructField(description,StringType,true), StructField(_bad_json,StringType,true), (columnNameOfCorruptRecord,_bad_json), cast(payload#860 as string), Some(UTC)) AS d#90]
+Input [10]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_replays#46L, transport_conflict#58, _row#71]
+
+(42) Project
+Output [16]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, d#90.source AS source_raw#100, trim(d#90.indicator, None) AS indicator_raw#101, upper(trim(d#90.series_id, None)) AS series_id#102, trim(d#90.unit, None) AS unit_raw#103, d#90.date AS date_raw#104, d#90.value AS value_raw#105, regexp_replace(lower(trim(d#90.source, None)), _api$, , 1) AS source#127]
+Input [9]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90]
+
+(43) Project
+Output [20]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, regexp_replace(lower(regexp_replace(indicator_raw#101, &, and, 1)), [^a-z0-9], , 1) AS indicator_key#144, coalesce(cast(gettimestamp(trim(date_raw#104, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), MM/dd/yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyy/MM/dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), dd-MMM-yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyyMMdd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), dd.MM.yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), MMMM dd, yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(date_raw#104, None), yyyy-MM, TimestampType, Some(UTC), false) as date)) AS obs_date#162, try_cast(d#90.ingested_at as timestamp) AS ingested_ts#181, try_cast(regexp_replace(value_raw#105, [,$%\s], , 1) as double) AS value#202]
+Input [16]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127]
+
+(44) Scan ExistingRDD
+Output [12]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+Arguments: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876], MapPartitionsRDD[6] at applySchemaToPythonRDD at <unknown>:0, ExistingRDD, UnknownPartitioning(0)
+
+(45) Filter
+Input [12]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+Condition : (isnotnull(source#865) AND isnotnull(series_id#866))
+
+(46) BroadcastExchange
+Input [12]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false], input[1, string, false]),false), [plan_id=210]
+
+(47) BroadcastHashJoin
+Left keys [2]: [source#127, series_id#102]
+Right keys [2]: [source#865, series_id#866]
+Join type: LeftOuter
+Join condition: (NOT (source#127 = yfinance) OR (indicator_key#144 = catalog_name_key#869))
+
+(48) Filter
+Input [32]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+Condition : CASE WHEN transport_conflict#58 THEN true ELSE CASE WHEN (size(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#867) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#492), lambda x_0#492, false))), true) > 0) THEN isnotnull(element_at(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#867) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#493), lambda x_0#493, false))), 1, None, false)) ELSE false END END
+
+(49) Project
+Output [32]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#867, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876, CASE WHEN isnotnull(measure#867) THEN to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC)) END AS series_key#317, display_name#868 AS indicator#349, canonical_unit#870 AS unit#382, CASE WHEN (native_frequency#871 = monthly) THEN trunc(obs_date#162, month) WHEN (native_frequency#871 = quarterly) THEN trunc(obs_date#162, quarter) ELSE obs_date#162 END AS period#416]
+Input [32]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+
+(50) Project
+Output [35]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#867, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876, series_key#317, indicator#349, unit#382, period#416, array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN isnull(series_key#317) THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#453), lambda x_0#453, false))) AS validation_reasons#910, CASE WHEN transport_conflict#58 THEN transport_conflict ELSE CASE WHEN (size(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN isnull(series_key#317) THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#492), lambda x_0#492, false))), true) > 0) THEN element_at(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN isnull(series_key#317) THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#493), lambda x_0#493, false))), 1, None, false) END END AS reject_reason#911, CASE WHEN ((value#202 = 0.0) AND (value_kind#872 = price)) THEN zero_price_review END AS value_warning#912, null AS winner#913, null AS group_conflict#914]
+Input [32]: [snapshot_id#859, payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, transport_replays#46L, transport_conflict#58, d#90, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#867, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876, series_key#317, indicator#349, unit#382, period#416]
+
+(51) Union
+
+(52) AdaptiveSparkPlan
+Output [35]: [snapshot_id#0, payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_replays#46L, transport_conflict#58, source_raw#100, indicator_raw#101, series_id#102, unit_raw#103, date_raw#104, value_raw#105, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, measure#14, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23, series_key#317, indicator#349, unit#382, period#416, validation_reasons#451, reject_reason#750, value_warning#530, winner#787, group_conflict#711]
+Arguments: isFinalPlan=false
+
+
+monthly
+== Physical Plan ==
+AdaptiveSparkPlan (54)
++- ObjectHashAggregate (53)
+   +- ObjectHashAggregate (52)
+      +- Project (51)
+         +- Project (50)
+            +- Window (49)
+               +- Sort (48)
+                  +- Exchange (47)
+                     +- Union (46)
+                        :- Project (26)
+                        :  +- Filter (25)
+                        :     +- Window (24)
+                        :        +- Project (23)
+                        :           +- Window (22)
+                        :              +- Sort (21)
+                        :                 +- Exchange (20)
+                        :                    +- Project (19)
+                        :                       +- Filter (18)
+                        :                          +- BroadcastHashJoin LeftOuter BuildRight (17)
+                        :                             :- Project (12)
+                        :                             :  +- Project (11)
+                        :                             :     +- Filter (10)
+                        :                             :        +- Window (9)
+                        :                             :           +- WindowGroupLimit (8)
+                        :                             :              +- Sort (7)
+                        :                             :                 +- Project (6)
+                        :                             :                    +- Window (5)
+                        :                             :                       +- Sort (4)
+                        :                             :                          +- Exchange (3)
+                        :                             :                             +- Project (2)
+                        :                             :                                +- Scan parquet  (1)
+                        :                             +- BroadcastExchange (16)
+                        :                                +- Project (15)
+                        :                                   +- Filter (14)
+                        :                                      +- Scan ExistingRDD (13)
+                        +- Project (45)
+                           +- Filter (44)
+                              +- BroadcastHashJoin LeftOuter BuildRight (43)
+                                 :- Project (38)
+                                 :  +- Project (37)
+                                 :     +- Filter (36)
+                                 :        +- Window (35)
+                                 :           +- WindowGroupLimit (34)
+                                 :              +- Sort (33)
+                                 :                 +- Project (32)
+                                 :                    +- Window (31)
+                                 :                       +- Sort (30)
+                                 :                          +- Exchange (29)
+                                 :                             +- Project (28)
+                                 :                                +- Scan parquet  (27)
+                                 +- BroadcastExchange (42)
+                                    +- Project (41)
+                                       +- Filter (40)
+                                          +- Scan ExistingRDD (39)
+
+
+(1) Scan parquet
+Output [5]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5]
+Batched: true
+Location: MetadataLogFileIndex [/work/.lab/runs/v0-real-a/raw]
+ReadSchema: struct<payload:binary,topic:string,partition:int,offset:bigint,kafka_timestamp:timestamp>
+
+(2) Project
+Output [6]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, coalesce(sha2(payload#1, 256), tombstone) AS _signature#36]
+Input [5]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5]
+
+(3) Exchange
+Input [6]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36]
+Arguments: hashpartitioning(topic#2, partition#3, offset#4L, 4), ENSURE_REQUIREMENTS, [plan_id=412]
+
+(4) Sort
+Input [6]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36]
+Arguments: [topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST], false, 0
+
+(5) Window
+Input [6]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36]
+Arguments: [min(_signature#36) windowspecdefinition(topic#2, partition#3, offset#4L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#59, max(_signature#36) windowspecdefinition(topic#2, partition#3, offset#4L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#60], [topic#2, partition#3, offset#4L]
+
+(6) Project
+Output [7]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, NOT (_we0#59 = _we1#60) AS transport_conflict#58]
+Input [8]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, _we0#59, _we1#60]
+
+(7) Sort
+Input [7]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_conflict#58]
+Arguments: [topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST, kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], false, 0
+
+(8) WindowGroupLimit
+Input [7]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_conflict#58]
+Arguments: [topic#2, partition#3, offset#4L], [kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], row_number(), 1, Final
+
+(9) Window
+Input [7]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_conflict#58]
+Arguments: [row_number() windowspecdefinition(topic#2, partition#3, offset#4L, kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _row#71], [topic#2, partition#3, offset#4L], [kafka_timestamp#5 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST]
+
+(10) Filter
+Input [8]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_conflict#58, _row#71]
+Condition : (_row#71 = 1)
+
+(11) Project
+Output [6]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_conflict#58, from_json(StructField(source,StringType,true), StructField(series_id,StringType,true), StructField(indicator,StringType,true), StructField(date,StringType,true), StructField(value,StringType,true), StructField(ingested_at,StringType,true), StructField(unit,StringType,true), StructField(description,StringType,true), StructField(_bad_json,StringType,true), (columnNameOfCorruptRecord,_bad_json), cast(payload#1 as string), Some(UTC)) AS d#90]
+Input [8]: [payload#1, topic#2, partition#3, offset#4L, kafka_timestamp#5, _signature#36, transport_conflict#58, _row#71]
+
+(12) Project
+Output [13]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_conflict#58, d#90, upper(trim(d#90.series_id, None)) AS series_id#102, trim(d#90.unit, None) AS unit_raw#103, regexp_replace(lower(trim(d#90.source, None)), _api$, , 1) AS source#127, regexp_replace(lower(regexp_replace(trim(d#90.indicator, None), &, and, 1)), [^a-z0-9], , 1) AS indicator_key#144, coalesce(cast(gettimestamp(trim(d#90.date, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), MM/dd/yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyy/MM/dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), dd-MMM-yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyyMMdd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), dd.MM.yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), MMMM dd, yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyy-MM, TimestampType, Some(UTC), false) as date)) AS obs_date#162, try_cast(d#90.ingested_at as timestamp) AS ingested_ts#181, try_cast(regexp_replace(d#90.value, [,$%\s], , 1) as double) AS value#202]
+Input [6]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_conflict#58, d#90]
+
+(13) Scan ExistingRDD
+Output [12]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+Arguments: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23], MapPartitionsRDD[6] at applySchemaToPythonRDD at <unknown>:0, ExistingRDD, UnknownPartitioning(0)
+
+(14) Filter
+Input [12]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+Condition : (isnotnull(source#12) AND isnotnull(series_id#13))
+
+(15) Project
+Output [9]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, sentinel_policy#22]
+Input [12]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, change_kind#20, catalog_aggregation#21, sentinel_policy#22, outlier_policy#23]
+
+(16) BroadcastExchange
+Input [9]: [source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, sentinel_policy#22]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true], input[1, string, true]),false), [plan_id=425]
+
+(17) BroadcastHashJoin
+Left keys [2]: [source#127, series_id#102]
+Right keys [2]: [source#12, series_id#13]
+Join type: LeftOuter
+Join condition: (NOT (source#127 = yfinance) OR (indicator_key#144 = catalog_name_key#16))
+
+(18) Filter
+Input [22]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_conflict#58, d#90, series_id#102, unit_raw#103, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, sentinel_policy#22]
+Condition : CASE WHEN transport_conflict#58 THEN false ELSE CASE WHEN (size(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#14) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#14), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#17)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#22 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#19 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#19 = volume) AND (value#202 < 0.0))) OR ((value_kind#19 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#492), lambda x_0#492, false))), true) > 0) THEN isnull(element_at(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#14) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#14), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#17)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#22 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#19 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#19 = volume) AND (value#202 < 0.0))) OR ((value_kind#19 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#493), lambda x_0#493, false))), 1, None, false)) ELSE true END END
+
+(19) Project
+Output [14]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, CASE WHEN isnotnull(measure#14) THEN to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#14), Some(UTC)) END AS series_key#317, display_name#15 AS indicator#349, canonical_unit#17 AS unit#382, CASE WHEN (native_frequency#18 = monthly) THEN trunc(obs_date#162, month) WHEN (native_frequency#18 = quarterly) THEN trunc(obs_date#162, quarter) ELSE obs_date#162 END AS period#416]
+Input [22]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, transport_conflict#58, d#90, series_id#102, unit_raw#103, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#12, series_id#13, measure#14, display_name#15, catalog_name_key#16, canonical_unit#17, native_frequency#18, value_kind#19, sentinel_policy#22]
+
+(20) Exchange
+Input [14]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416]
+Arguments: hashpartitioning(series_key#317, period#416, 4), ENSURE_REQUIREMENTS, [plan_id=471]
+
+(21) Sort
+Input [14]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416]
+Arguments: [series_key#317 ASC NULLS FIRST, period#416 ASC NULLS FIRST, kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST], false, 0
+
+(22) Window
+Input [14]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416]
+Arguments: [row_number() windowspecdefinition(series_key#317, period#416, kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _rank#637], [series_key#317, period#416], [kafka_timestamp#5 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST]
+
+(23) Project
+Output [14]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416, _rank#637]
+Input [15]: [topic#2, partition#3, offset#4L, kafka_timestamp#5, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416, _rank#637]
+
+(24) Window
+Input [14]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416, _rank#637]
+Arguments: [min(value#202) windowspecdefinition(series_key#317, period#416, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#712, max(value#202) windowspecdefinition(series_key#317, period#416, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#713], [series_key#317, period#416]
+
+(25) Filter
+Input [16]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416, _rank#637, _we0#712, _we1#713]
+Condition : CASE WHEN NOT (_we0#712 = _we1#713) THEN false WHEN (_rank#637 > 1) THEN false ELSE true END
+
+(26) Project
+Output [12]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382]
+Input [16]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, period#416, _rank#637, _we0#712, _we1#713]
+
+(27) Scan parquet
+Output [5]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864]
+Batched: true
+Location: MetadataLogFileIndex [/work/.lab/runs/v0-real-a/raw]
+ReadSchema: struct<payload:binary,topic:string,partition:int,offset:bigint,kafka_timestamp:timestamp>
+
+(28) Project
+Output [6]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, coalesce(sha2(payload#860, 256), tombstone) AS _signature#36]
+Input [5]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864]
+
+(29) Exchange
+Input [6]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36]
+Arguments: hashpartitioning(topic#861, partition#862, offset#863L, 4), ENSURE_REQUIREMENTS, [plan_id=437]
+
+(30) Sort
+Input [6]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36]
+Arguments: [topic#861 ASC NULLS FIRST, partition#862 ASC NULLS FIRST, offset#863L ASC NULLS FIRST], false, 0
+
+(31) Window
+Input [6]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36]
+Arguments: [min(_signature#36) windowspecdefinition(topic#861, partition#862, offset#863L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#59, max(_signature#36) windowspecdefinition(topic#861, partition#862, offset#863L, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#60], [topic#861, partition#862, offset#863L]
+
+(32) Project
+Output [7]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, NOT (_we0#59 = _we1#60) AS transport_conflict#58]
+Input [8]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, _we0#59, _we1#60]
+
+(33) Sort
+Input [7]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_conflict#58]
+Arguments: [topic#861 ASC NULLS FIRST, partition#862 ASC NULLS FIRST, offset#863L ASC NULLS FIRST, kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], false, 0
+
+(34) WindowGroupLimit
+Input [7]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_conflict#58]
+Arguments: [topic#861, partition#862, offset#863L], [kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST], row_number(), 1, Final
+
+(35) Window
+Input [7]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_conflict#58]
+Arguments: [row_number() windowspecdefinition(topic#861, partition#862, offset#863L, kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _row#71], [topic#861, partition#862, offset#863L], [kafka_timestamp#864 ASC NULLS FIRST, _signature#36 ASC NULLS FIRST]
+
+(36) Filter
+Input [8]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_conflict#58, _row#71]
+Condition : (_row#71 = 1)
+
+(37) Project
+Output [5]: [topic#861, partition#862, offset#863L, transport_conflict#58, from_json(StructField(source,StringType,true), StructField(series_id,StringType,true), StructField(indicator,StringType,true), StructField(date,StringType,true), StructField(value,StringType,true), StructField(ingested_at,StringType,true), StructField(unit,StringType,true), StructField(description,StringType,true), StructField(_bad_json,StringType,true), (columnNameOfCorruptRecord,_bad_json), cast(payload#860 as string), Some(UTC)) AS d#90]
+Input [8]: [payload#860, topic#861, partition#862, offset#863L, kafka_timestamp#864, _signature#36, transport_conflict#58, _row#71]
+
+(38) Project
+Output [12]: [topic#861, partition#862, offset#863L, transport_conflict#58, d#90, upper(trim(d#90.series_id, None)) AS series_id#102, trim(d#90.unit, None) AS unit_raw#103, regexp_replace(lower(trim(d#90.source, None)), _api$, , 1) AS source#127, regexp_replace(lower(regexp_replace(trim(d#90.indicator, None), &, and, 1)), [^a-z0-9], , 1) AS indicator_key#144, coalesce(cast(gettimestamp(trim(d#90.date, None), yyyy-MM-dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyy-MM-dd'T'HH:mm:ss'Z', TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), MM/dd/yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyy/MM/dd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), dd-MMM-yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyyMMdd, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), dd.MM.yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), MMMM dd, yyyy, TimestampType, Some(UTC), false) as date), cast(gettimestamp(trim(d#90.date, None), yyyy-MM, TimestampType, Some(UTC), false) as date)) AS obs_date#162, try_cast(d#90.ingested_at as timestamp) AS ingested_ts#181, try_cast(regexp_replace(d#90.value, [,$%\s], , 1) as double) AS value#202]
+Input [5]: [topic#861, partition#862, offset#863L, transport_conflict#58, d#90]
+
+(39) Scan ExistingRDD
+Output [12]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+Arguments: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876], MapPartitionsRDD[6] at applySchemaToPythonRDD at <unknown>:0, ExistingRDD, UnknownPartitioning(0)
+
+(40) Filter
+Input [12]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+Condition : (isnotnull(source#865) AND isnotnull(series_id#866))
+
+(41) Project
+Output [9]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, sentinel_policy#875]
+Input [12]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, change_kind#873, catalog_aggregation#874, sentinel_policy#875, outlier_policy#876]
+
+(42) BroadcastExchange
+Input [9]: [source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, sentinel_policy#875]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true], input[1, string, true]),false), [plan_id=450]
+
+(43) BroadcastHashJoin
+Left keys [2]: [source#127, series_id#102]
+Right keys [2]: [source#865, series_id#866]
+Join type: LeftOuter
+Join condition: (NOT (source#127 = yfinance) OR (indicator_key#144 = catalog_name_key#869))
+
+(44) Filter
+Input [21]: [topic#861, partition#862, offset#863L, transport_conflict#58, d#90, series_id#102, unit_raw#103, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, sentinel_policy#875]
+Condition : (CASE WHEN transport_conflict#58 THEN true ELSE CASE WHEN (size(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#867) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#492), lambda x_0#492, false))), true) > 0) THEN isnotnull(element_at(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#867) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#493), lambda x_0#493, false))), 1, None, false)) ELSE false END END AND CASE WHEN transport_conflict#58 THEN false ELSE CASE WHEN (size(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#867) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#492), lambda x_0#492, false))), true) > 0) THEN isnull(element_at(array_distinct(filter(array(CASE WHEN (isnull(d#90) OR isnotnull(d#90._bad_json)) THEN invalid_json END, CASE WHEN (coalesce(length(source#127), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(series_id#102), 0) = 0) THEN missing_identifier END, CASE WHEN (coalesce(length(indicator_key#144), 0) = 0) THEN missing_identifier END, CASE WHEN CASE WHEN isnotnull(measure#867) THEN isnull(to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC))) ELSE true END THEN unknown_identifier END, CASE WHEN (isnull(obs_date#162) OR (obs_date#162 > 2025-12-31)) THEN bad_date END, CASE WHEN isnull(ingested_ts#181) THEN bad_ingested_at END, CASE WHEN ((isnull(value#202) OR isnan(value#202)) OR (abs(value#202) >= Infinity)) THEN missing_value END, CASE WHEN ((length(unit_raw#103) > 0) AND NOT (coalesce(element_at(map(keys: [dollars per million btu,dollars per barrel,dollars per gallon,percent,pct,usd/mmbtu,usd/bbl,usd/gal,billion usd,index points,reported volume], values: [USD/MMBtu,USD/bbl,USD/gal,%,%,USD/MMBtu,USD/bbl,USD/gal,billion USD,index points,reported volume]), lower(unit_raw#103), None, false), lower(unit_raw#103)) = canonical_unit#870)) THEN unit_mismatch END, CASE WHEN (value#202 IN (-999.0,-9999.0) OR ((sentinel_policy#875 = exact_codes) AND (value#202 = 999999.0))) THEN sentinel END, CASE WHEN (((value_kind#872 IN (index,gdp) AND (value#202 <= 0.0)) OR ((value_kind#872 = volume) AND (value#202 < 0.0))) OR ((value_kind#872 = unemployment) AND ((value#202 < 0.0) OR (value#202 > 100.0)))) THEN domain_violation END), lambdafunction(isnotnull(lambda x_0#493), lambda x_0#493, false))), 1, None, false)) ELSE true END END)
+
+(45) Project
+Output [12]: [topic#861, partition#862, offset#863L, series_id#102, source#127, obs_date#162, value#202, measure#867, native_frequency#871, CASE WHEN isnotnull(measure#867) THEN to_json((ignoreNullFields,false), struct(source, source#127, series_id, series_id#102, measure, measure#867), Some(UTC)) END AS series_key#317, display_name#868 AS indicator#349, canonical_unit#870 AS unit#382]
+Input [21]: [topic#861, partition#862, offset#863L, transport_conflict#58, d#90, series_id#102, unit_raw#103, source#127, indicator_key#144, obs_date#162, ingested_ts#181, value#202, source#865, series_id#866, measure#867, display_name#868, catalog_name_key#869, canonical_unit#870, native_frequency#871, value_kind#872, sentinel_policy#875]
+
+(46) Union
+
+(47) Exchange
+Input [12]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382]
+Arguments: hashpartitioning(series_key#317, 4), ENSURE_REQUIREMENTS, [plan_id=487]
+
+(48) Sort
+Input [12]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382]
+Arguments: [series_key#317 ASC NULLS FIRST, obs_date#162 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST], false, 0
+
+(49) Window
+Input [12]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382]
+Arguments: [collect_list(value#202, 0, 0) windowspecdefinition(series_key#317, obs_date#162 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST, specifiedwindowframe(RowFrame, -5, -1)) AS _history#985], [series_key#317], [obs_date#162 ASC NULLS FIRST, topic#2 ASC NULLS FIRST, partition#3 ASC NULLS FIRST, offset#4L ASC NULLS FIRST]
+
+(50) Project
+Output [11]: [series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, size(_history#985, true) AS history_count#1021, CASE WHEN (size(_history#985, true) > 0) THEN ((element_at(array_sort(_history#985, lambdafunction(if ((lambda left#1059 < lambda right#1060)) -1 else if ((lambda left#1059 > lambda right#1060)) 1 else 0, lambda left#1059, lambda right#1060, false), false), (cast((cast(size(_history#985, true) as double) / 2.0) as int) + 1), None, false) + element_at(array_sort(_history#985, lambdafunction(if ((lambda left#1061 < lambda right#1062)) -1 else if ((lambda left#1061 > lambda right#1062)) 1 else 0, lambda left#1061, lambda right#1062, false), false), cast((cast((size(_history#985, true) + 1) as double) / 2.0) as int), None, false)) / 2.0) END AS rolling_median#1058]
+Input [13]: [topic#2, partition#3, offset#4L, series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, _history#985]
+
+(51) Project
+Output [11]: [series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, CASE WHEN ((history_count#1021 >= 5) AND (abs(rolling_median#1058) > 1.0E-9)) THEN CASE WHEN (((abs(value#202) / abs(rolling_median#1058)) > 50.0) OR (((abs(value#202) / abs(rolling_median#1058)) < 0.02) AND NOT (value#202 = 0.0))) THEN true WHEN (((SIGNUM(value#202) = -SIGNUM(rolling_median#1058)) AND (((abs(value#202) / abs(rolling_median#1058)) >= 0.5) AND ((abs(value#202) / abs(rolling_median#1058)) <= 2.0))) AND NOT RLIKE(series_id#102, ^(PET\.RWTC\.|DCOILWTICO$|CL=F$))) THEN true ELSE false END END AS is_outlier#1179, trunc(obs_date#162, month) AS _groupingexpression#1665]
+Input [11]: [series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, history_count#1021, rolling_median#1058]
+
+(52) ObjectHashAggregate
+Input [11]: [series_id#102, source#127, obs_date#162, value#202, measure#14, native_frequency#18, series_key#317, indicator#349, unit#382, is_outlier#1179, _groupingexpression#1665]
+Keys [6]: [series_key#317, source#127, series_id#102, measure#14, indicator#349, _groupingexpression#1665]
+Functions [14]: [partial_max(unit#382), partial_max(native_frequency#18), partial_percentile_approx(value#202, 0.5, 10000, 0, 0), partial_min(value#202), partial_max(value#202), partial_count(1), partial_avg(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), partial_min(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), partial_max(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), partial_count(CASE WHEN is_outlier#1179 THEN 1 END), partial_count(CASE WHEN isnull(is_outlier#1179) THEN 1 END), partial_count(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), partial_min(obs_date#162), partial_max(obs_date#162)]
+Aggregate Attributes [15]: [max#1666, max#1667, buf#1668, min#1669, max#1670, count#1671L, sum#1672, count#1673L, min#1674, max#1675, count#1676L, count#1677L, count#1678L, min#1679, max#1680]
+Results [21]: [series_key#317, source#127, series_id#102, measure#14, indicator#349, _groupingexpression#1665, max#1681, max#1682, buf#1683, min#1684, max#1685, count#1686L, sum#1687, count#1688L, min#1689, max#1690, count#1691L, count#1692L, count#1693L, min#1694, max#1695]
+
+(53) ObjectHashAggregate
+Input [21]: [series_key#317, source#127, series_id#102, measure#14, indicator#349, _groupingexpression#1665, max#1681, max#1682, buf#1683, min#1684, max#1685, count#1686L, sum#1687, count#1688L, min#1689, max#1690, count#1691L, count#1692L, count#1693L, min#1694, max#1695]
+Keys [6]: [series_key#317, source#127, series_id#102, measure#14, indicator#349, _groupingexpression#1665]
+Functions [14]: [max(unit#382), max(native_frequency#18), percentile_approx(value#202, 0.5, 10000, 0, 0), min(value#202), max(value#202), count(1), avg(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), min(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), max(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), count(CASE WHEN is_outlier#1179 THEN 1 END), count(CASE WHEN isnull(is_outlier#1179) THEN 1 END), count(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END), min(obs_date#162), max(obs_date#162)]
+Aggregate Attributes [14]: [max(unit#382)#1572, max(native_frequency#18)#1574, percentile_approx(value#202, 0.5, 10000, 0, 0)#1576, min(value#202)#1578, max(value#202)#1580, count(1)#1582L, avg(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1584, min(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1586, max(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1588, count(CASE WHEN is_outlier#1179 THEN 1 END)#1590L, count(CASE WHEN isnull(is_outlier#1179) THEN 1 END)#1592L, count(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1594L, min(obs_date#162)#1596, max(obs_date#162)#1598]
+Results [22]: [series_key#317, source#127, series_id#102, measure#14, indicator#349, _groupingexpression#1665 AS month#1530, max(unit#382)#1572 AS unit#1573, max(native_frequency#18)#1574 AS native_frequency#1575, percentile_approx(value#202, 0.5, 10000, 0, 0)#1576 AS median_value#1577, min(value#202)#1578 AS min_value#1579, max(value#202)#1580 AS max_value#1581, count(1)#1582L AS n_obs#1583L, avg(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1584 AS avg_value#1585, min(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1586 AS min_inlier#1587, max(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1588 AS max_inlier#1589, count(CASE WHEN is_outlier#1179 THEN 1 END)#1590L AS n_outliers#1591L, count(CASE WHEN isnull(is_outlier#1179) THEN 1 END)#1592L AS n_not_evaluated#1593L, count(CASE WHEN (isnull(is_outlier#1179) OR NOT is_outlier#1179) THEN value#202 END)#1594L AS n_used#1595L, min(obs_date#162)#1596 AS first_obs#1597, max(obs_date#162)#1598 AS last_obs#1599, mean_of_nonflagged_observations AS aggregation_method#1620, (add_months(_groupingexpression#1665, 1) <= 2026-01-01) AS is_closed_month#1642]
+
+(54) AdaptiveSparkPlan
+Output [22]: [series_key#317, source#127, series_id#102, measure#14, indicator#349, month#1530, unit#1573, native_frequency#1575, median_value#1577, min_value#1579, max_value#1581, n_obs#1583L, avg_value#1585, min_inlier#1587, max_inlier#1589, n_outliers#1591L, n_not_evaluated#1593L, n_used#1595L, first_obs#1597, last_obs#1599, aggregation_method#1620, is_closed_month#1642]
+Arguments: isFinalPlan=false

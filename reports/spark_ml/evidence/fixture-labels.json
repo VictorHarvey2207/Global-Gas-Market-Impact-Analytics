@@ -1,0 +1,1071 @@
+[
+  {
+    "ordinal": 0,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-03",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 1,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-05",
+      "value": "25",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 2,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-01",
+      "value": "25",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 3,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-06",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 4,
+    "kind": "valid",
+    "original": {
+      "source": "yfinance",
+      "series_id": "^GSPC",
+      "indicator": "S&P 500 Volume",
+      "date": "2025-10-02",
+      "value": "1000000",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": null,
+      "description": null
+    }
+  },
+  {
+    "ordinal": 5,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-20",
+      "value": "3.5",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 6,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-21",
+      "value": "3.6",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 7,
+    "kind": "invalid_value",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-01",
+      "value": null,
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 8,
+    "kind": "sentinel",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-07",
+      "value": "999999",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 9,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-23",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 10,
+    "kind": "recoverable",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-11",
+      "value": "3.3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 11,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-05",
+      "value": "3.0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 12,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-01",
+      "value": "3.3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 13,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-28",
+      "value": "3.6",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 14,
+    "kind": "valid",
+    "original": {
+      "source": "yfinance",
+      "series_id": "^GSPC",
+      "indicator": "S&P 500 Volume",
+      "date": "2025-10-03",
+      "value": "1000000",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": null,
+      "description": null
+    }
+  },
+  {
+    "ordinal": 15,
+    "kind": "unknown_identifier",
+    "original": {
+      "source": "eia",
+      "series_id": "OTHER",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-13",
+      "value": "3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 16,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-07",
+      "value": "-37",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 17,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-25",
+      "value": "3.3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 18,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-02",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 19,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-17",
+      "value": "3.2",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 20,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-06",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 21,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-01",
+      "value": "3.0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 22,
+    "kind": "invalid_value",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-03",
+      "value": "NaN",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 23,
+    "kind": "bad_timestamp",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-15",
+      "value": "3",
+      "ingested_at": "bad",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 24,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-07",
+      "value": "3.6",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 25,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-05",
+      "value": "3.4",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 26,
+    "kind": "recoverable",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-12",
+      "value": "3.4",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 27,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-04",
+      "value": "25",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 28,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-02",
+      "value": "3.4",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 29,
+    "kind": "sentinel",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-06",
+      "value": "-9999",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 30,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-31",
+      "value": "3.2",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 31,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-04",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 32,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-03",
+      "value": "25",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 33,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-01",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 34,
+    "kind": "invalid_value",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-02",
+      "value": "junk",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 35,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-16",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 36,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-24",
+      "value": "3.2",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 37,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-05",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 38,
+    "kind": "invalid_value",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-04",
+      "value": "Infinity",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 39,
+    "kind": "valid",
+    "original": {
+      "source": "fred",
+      "series_id": "DFF",
+      "indicator": "Federal Funds Rate",
+      "date": "2025-10-07",
+      "value": "1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "%",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 40,
+    "kind": "recoverable",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-13",
+      "value": "3.5",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 41,
+    "kind": "outlier",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-22",
+      "value": "3.0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 42,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-26",
+      "value": "3.4",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 43,
+    "kind": "valid",
+    "original": {
+      "source": "yfinance",
+      "series_id": "^GSPC",
+      "indicator": "S&P 500 Volume",
+      "date": "2025-10-06",
+      "value": "1000000",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": null,
+      "description": null
+    }
+  },
+  {
+    "ordinal": 44,
+    "kind": "outlier",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-08",
+      "value": "3.0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 45,
+    "kind": "valid",
+    "original": {
+      "source": "yfinance",
+      "series_id": "^GSPC",
+      "indicator": "S&P 500 Volume",
+      "date": "2025-10-01",
+      "value": "1000000",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": null,
+      "description": null
+    }
+  },
+  {
+    "ordinal": 46,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-07",
+      "value": "3.2",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 47,
+    "kind": "recoverable",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-14",
+      "value": "3.6",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 48,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-27",
+      "value": "3.5",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 49,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-03",
+      "value": "3.5",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 50,
+    "kind": "outlier",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-29",
+      "value": "3.0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 51,
+    "kind": "multiple_errors",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "TBD",
+      "value": null,
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 52,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-04",
+      "value": "3.6",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 53,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-06",
+      "value": "25",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 54,
+    "kind": "valid",
+    "original": {
+      "source": "yfinance",
+      "series_id": "^GSPC",
+      "indicator": "S&P 500 Volume",
+      "date": "2025-10-05",
+      "value": "1000000",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": null,
+      "description": null
+    }
+  },
+  {
+    "ordinal": 55,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-04",
+      "value": "3.3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 56,
+    "kind": "sentinel",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-05",
+      "value": "-999",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 57,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-03",
+      "value": "3.2",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 58,
+    "kind": "invalid_json",
+    "original": {}
+  },
+  {
+    "ordinal": 59,
+    "kind": "recoverable",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-10",
+      "value": "3.2",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 60,
+    "kind": "recoverable",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-09",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 61,
+    "kind": "missing_identifier",
+    "original": {
+      "source": "eia",
+      "series_id": null,
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-12",
+      "value": "3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 62,
+    "kind": "sentinel",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-08",
+      "value": "0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 63,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-30",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 64,
+    "kind": "valid",
+    "original": {
+      "source": "yfinance",
+      "series_id": "^GSPC",
+      "indicator": "S&P 500 Volume",
+      "date": "2025-10-04",
+      "value": "1000000",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": null,
+      "description": null
+    }
+  },
+  {
+    "ordinal": 65,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-18",
+      "value": "3.3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 66,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-06",
+      "value": "3.5",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 67,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-19",
+      "value": "3.4",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 68,
+    "kind": "unit_mismatch",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-09-14",
+      "value": "3",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "EUR",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 69,
+    "kind": "outlier",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-15",
+      "value": "3.0",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 70,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "PET.RWTC.D",
+      "indicator": "Cushing WTI Crude Oil",
+      "date": "2025-10-02",
+      "value": "25",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/bbl",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 71,
+    "kind": "valid",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-02",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 72,
+    "kind": "exact_duplicate",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-02",
+      "value": "3.1",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 73,
+    "kind": "conflicting_duplicate",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-03",
+      "value": "3.24",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 74,
+    "kind": "clock_advance",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-09",
+      "value": "3.44",
+      "ingested_at": "2029-02-01T00:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 75,
+    "kind": "late",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-11-10",
+      "value": "3.5",
+      "ingested_at": "2025-12-31T15:00:00",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  },
+  {
+    "ordinal": 76,
+    "kind": "expired_key",
+    "original": {
+      "source": "eia",
+      "series_id": "NG.RNGWHHD.D",
+      "indicator": "Henry Hub Natural Gas",
+      "date": "2025-10-02",
+      "value": "3.1",
+      "ingested_at": "2029-02-01T00:00:01",
+      "unit": "USD/MMBtu",
+      "description": null
+    }
+  }
+]

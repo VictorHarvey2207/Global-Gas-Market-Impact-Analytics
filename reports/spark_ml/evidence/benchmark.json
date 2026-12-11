@@ -1,0 +1,82 @@
+{
+  "runs": [
+    {
+      "run": "bench-1-persisted",
+      "optimized": true,
+      "processing_seconds": 39.04053010401549,
+      "write_seconds": 26.882974078995176,
+      "jobs": 59,
+      "submitted_stages": 59,
+      "tasks": 117,
+      "shuffle_read_bytes": 8497589,
+      "shuffle_written_bytes": 6199860,
+      "disk_spilled_bytes": 0
+    },
+    {
+      "run": "bench-1-uncached",
+      "optimized": false,
+      "processing_seconds": 43.090436166967265,
+      "write_seconds": 30.90288739395328,
+      "jobs": 75,
+      "submitted_stages": 75,
+      "tasks": 100,
+      "shuffle_read_bytes": 28899736,
+      "shuffle_written_bytes": 16182950,
+      "disk_spilled_bytes": 0
+    },
+    {
+      "run": "bench-2-persisted",
+      "optimized": true,
+      "processing_seconds": 37.10376510996139,
+      "write_seconds": 24.95388158701826,
+      "jobs": 59,
+      "submitted_stages": 59,
+      "tasks": 117,
+      "shuffle_read_bytes": 8497589,
+      "shuffle_written_bytes": 6199860,
+      "disk_spilled_bytes": 0
+    },
+    {
+      "run": "bench-2-uncached",
+      "optimized": false,
+      "processing_seconds": 42.036216320993844,
+      "write_seconds": 29.973502082983032,
+      "jobs": 75,
+      "submitted_stages": 75,
+      "tasks": 100,
+      "shuffle_read_bytes": 28899736,
+      "shuffle_written_bytes": 16182950,
+      "disk_spilled_bytes": 0
+    },
+    {
+      "run": "bench-3-persisted",
+      "optimized": true,
+      "processing_seconds": 40.43192760000238,
+      "write_seconds": 26.467875276866835,
+      "jobs": 59,
+      "submitted_stages": 59,
+      "tasks": 117,
+      "shuffle_read_bytes": 8497589,
+      "shuffle_written_bytes": 6199860,
+      "disk_spilled_bytes": 0
+    },
+    {
+      "run": "bench-3-uncached",
+      "optimized": false,
+      "processing_seconds": 46.42802681197645,
+      "write_seconds": 34.508695720054675,
+      "jobs": 75,
+      "submitted_stages": 75,
+      "tasks": 100,
+      "shuffle_read_bytes": 28899736,
+      "shuffle_written_bytes": 16182950,
+      "disk_spilled_bytes": 0
+    }
+  ],
+  "same_schema_and_rows": true,
+  "numeric_tolerance": 1e-10,
+  "medians_processing_seconds": {
+    "False": 43.090436166967265,
+    "True": 39.04053010401549
+  }
+}

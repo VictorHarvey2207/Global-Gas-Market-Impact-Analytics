@@ -1,0 +1,110 @@
+{
+  "provenance": "real public observations + reproducible test Messify",
+  "sources": {
+    "DHHNGSP": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 3027,
+      "sha256": "00b19bd1e4ff267fadaacf2249f2d3601e2f59b274ad05ffe6eeeaa349044534",
+      "schema_identity": [
+        "eia",
+        "NG.RNGWHHD.D"
+      ]
+    },
+    "DCOILWTICO": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 2993,
+      "sha256": "18fc3184fd752f01302586fa7dd4475f7640725737cd091afd0d4efe8cd87a85",
+      "schema_identity": [
+        "eia",
+        "PET.RWTC.D"
+      ]
+    },
+    "DCOILBRENTEU": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 3046,
+      "sha256": "8760ce1a68939186616eadd4dde3db1cca5f814b43b5fd8ea6073ab9f578845e",
+      "schema_identity": [
+        "eia",
+        "PET.RBRTE.D"
+      ]
+    },
+    "DFF": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 4383,
+      "sha256": "00292e7d0283d7e64ab6c728859b52cb48d87287d48c3fabdf8765a7b994f96b",
+      "schema_identity": [
+        "fred",
+        "DFF"
+      ]
+    },
+    "DGS10": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 3000,
+      "sha256": "65c14fa5b58bd985f182231bbc9090ecf5973109ff6ba701f73d2106588937d4",
+      "schema_identity": [
+        "fred",
+        "DGS10"
+      ]
+    },
+    "T10YIE": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 3000,
+      "sha256": "eb07bafb2b597b579eb09d01bac590ef4df9e6c3f69a1ef4825158a04295b353",
+      "schema_identity": [
+        "fred",
+        "T10YIE"
+      ]
+    },
+    "UNRATE": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 143,
+      "sha256": "f2be5d1fad63091fa6d9ba257950c7f3317656882e54386919080e18707733ea",
+      "schema_identity": [
+        "fred",
+        "UNRATE"
+      ]
+    },
+    "CPIAUCSL": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 143,
+      "sha256": "1d3a5b19d0e28ed2ac16cdc93b71006c961b3c62cdc0964cebdd9d9771485a6d",
+      "schema_identity": [
+        "fred",
+        "CPIAUCSL"
+      ]
+    },
+    "SP500": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2014-01-01&coed=2025-12-31",
+      "observations": 2276,
+      "sha256": "4f0e121b0482f96065f55bfd5eda3e7dbc1b54f0e898cf1d0e8720cd46087232",
+      "schema_identity": [
+        "yfinance",
+        "^GSPC"
+      ]
+    }
+  },
+  "start": "2014-01-01",
+  "observation_cutoff": "2025-12-31",
+  "as_of": "2026-01-01",
+  "seed": 42,
+  "payload_clock": "2025-12-31T15:00:00",
+  "snapshot_id": "real-2014-2025",
+  "encoding": "UTF-8",
+  "count": 22857,
+  "batches": [
+    22857
+  ],
+  "payload_counts": {
+    "NG.RNGWHHD.D": 3148,
+    "PET.RWTC.D": 3121,
+    "PET.RBRTE.D": 3157,
+    "DFF": 4549,
+    "DGS10": 3101,
+    "T10YIE": 3124,
+    "UNRATE": 148,
+    "CPIAUCSL": 149,
+    "^GSPC": 2360
+  },
+  "payload_sha256": "48097536784d8349835b972da3051a83909b0e60151f457c1e28d074618ffcb5",
+  "fingerprint_policy": "Kafka offset order, uint64 big-endian byte length + payload"
+}

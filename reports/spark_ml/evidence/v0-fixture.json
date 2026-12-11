@@ -1,0 +1,355 @@
+{
+  "status": "complete",
+  "version": "v0",
+  "topic": "ggmtest_v0_fixture",
+  "partition": 0,
+  "snapshot": {
+    "provenance": "synthetic labeled fixture",
+    "as_of": "2026-01-01",
+    "observation_cutoff": "2025-12-31",
+    "seed": 31,
+    "stress_clock": "2029-02-01",
+    "snapshot_id": "fixture",
+    "encoding": "UTF-8",
+    "count": 77,
+    "batches": [
+      72,
+      3,
+      2
+    ],
+    "payload_counts": {
+      "DFF": 7,
+      "PET.RWTC.D": 7,
+      "NG.RNGWHHD.D": 54,
+      "^GSPC": 6,
+      "OTHER": 1,
+      "invalid_json": 1,
+      "None": 1
+    },
+    "payload_sha256": "c26eaff76655d64788612c824d30290c621f903384a7e2a3462c0b18043424f9",
+    "fingerprint_policy": "Kafka offset order, uint64 big-endian byte length + payload"
+  },
+  "main_sha": "6672e84702ba0d0f1a57e4be7aca273f33fd94f9",
+  "source_sha256": "97699fa2915e37deddbd221b5a48d8dad9ebf573a1490782aff4cf62dcde2919",
+  "runtime_seconds": 31.796528387989383,
+  "monthly_file_sha256": "91631e439bdf446bb0fda25381cee0d324fceb216e345b344788991ab234a15d",
+  "monthly_rows": 7,
+  "acknowledgments": [
+    {
+      "batch": 0,
+      "start": 0,
+      "end_exclusive": 72,
+      "actual_count": 72,
+      "payload_sha256": "5740aa2365b39e4d339dd7ccf850bfd6b76f45c3f32882912a0576de2360a0b5"
+    },
+    {
+      "batch": 1,
+      "start": 72,
+      "end_exclusive": 75,
+      "actual_count": 3,
+      "payload_sha256": "349dfeed7aa4e9f8ead81d77c3459bcbb39a0d1a645d36488b6ed1b77ede6205"
+    },
+    {
+      "batch": 2,
+      "start": 75,
+      "end_exclusive": 77,
+      "actual_count": 2,
+      "payload_sha256": "0f5509f01c34392637d8621c53cd52f40b91fba3c9d9c1f2fec8bb118f1fcb6d"
+    }
+  ],
+  "raw_capture_progress": [
+    {
+      "id": "8cb11850-179e-4df0-986a-9389091fe13f",
+      "runId": "624e180a-d674-4ed8-ae0a-737b6f78ccd0",
+      "name": null,
+      "timestamp": "2026-12-09T18:44:14.609Z",
+      "batchId": 0,
+      "numInputRows": 77,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 50.06501950585175,
+      "durationMs": {
+        "addBatch": 887,
+        "commitOffsets": 267,
+        "getBatch": 54,
+        "latestOffset": 56,
+        "queryPlanning": 10,
+        "triggerExecution": 1538,
+        "walCommit": 239
+      },
+      "stateOperators": [],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[ggmtest_v0_fixture]]",
+          "startOffset": null,
+          "endOffset": {
+            "ggmtest_v0_fixture": {
+              "0": 77
+            }
+          },
+          "latestOffset": {
+            "ggmtest_v0_fixture": {
+              "0": 77
+            }
+          },
+          "numInputRows": 77,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 50.06501950585175,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "FileSink[/work/.lab/runs/v0-fixture/raw]",
+        "numOutputRows": -1
+      }
+    }
+  ],
+  "restart_raw_input": 0,
+  "config": {
+    "spark": "3.5.6",
+    "scala": "2.12.18",
+    "java": "11.0.27",
+    "python": "3.8.10",
+    "master": "local[2]",
+    "packages": {
+      "numpy": "1.24.4",
+      "pymongo": "4.10.1",
+      "kafka-python": "2.2.15"
+    },
+    "conf": {
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "4",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.driver.memory": "2g",
+      "spark.scheduler.mode": null
+    }
+  },
+  "storage": {
+    "clean": {
+      "files": 10,
+      "bytes": 19620,
+      "rows": 52
+    },
+    "quarantine": {
+      "files": 3,
+      "bytes": 4405,
+      "rows": 22,
+      "reasons": {
+        "bad_date": 2,
+        "sentinel": 16,
+        "missing_value": 4
+      }
+    },
+    "monthly": {
+      "files": 2,
+      "bytes": 5345,
+      "rows": 7
+    },
+    "raw": {
+      "files": 1,
+      "bytes": 4566,
+      "rows": 77
+    }
+  },
+  "schemas": {
+    "clean": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "series_id",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "indicator",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "obs_date",
+          "type": "date",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "ingested_at",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "quarantine": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "series_id",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "indicator_raw",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "ingested_at",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "reject_reason",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "monthly": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "series_id",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "indicator",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "month",
+          "type": "date",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "median_value",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "min_value",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "max_value",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "n_obs",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "raw": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "snapshot_id",
+          "type": "string",
+          "nullable": false,
+          "metadata": {}
+        },
+        {
+          "name": "payload",
+          "type": "binary",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "partition",
+          "type": "integer",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "offset",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "kafka_timestamp",
+          "type": "timestamp",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    }
+  },
+  "backend": "local Parquet + isolated Kafka/MongoDB",
+  "measurement": "three streaming queries from start through availableNow drain"
+}
