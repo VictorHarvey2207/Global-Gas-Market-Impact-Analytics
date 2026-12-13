@@ -2,7 +2,7 @@
 
 Everything runs in the namespace market-data.
 
-- kafka, namenode, datanode, mongodb : the services (10-kafka, hdfs, 30-mongodb)
+- kafka, namenode, datanode, mongodb : the services (10-kafka, 20-hdfs, 30-mongodb)
 - spark-clean, live-news, spark-news : run all the time (40-streams)
 - ingestion : a job that loads the full history once (50-jobs)
 - ingestion-daily : a cronjob that sends the last 400 days every day at 06:00 (50-jobs)
@@ -45,7 +45,7 @@ You only do this again when you change the code, because the code is inside the 
 ## 3. Start the services
 
 ```
-kubectl apply -f k8s/namespace.yaml -f k8s/kafka.yaml -f k8s/hdfs.yaml -f k8s/mongodb.yaml
+kubectl apply -f k8s/00-namespace.yaml -f k8s/10-kafka.yaml -f k8s/20-hdfs.yaml -f k8s/30-mongodb.yaml
 kubectl -n market-data get pods
 ```
 
@@ -59,8 +59,8 @@ kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create -
 ## 4. Start the streams and load the history
 
 ```
-kubectl apply -f k8s/streams.yaml
-kubectl create -f k8s/jobs.yaml
+kubectl apply -f k8s/40-streams.yaml
+kubectl create -f k8s/50-jobs.yaml
 ```
 
 The ingestion job takes about 4 minutes. After that the cronjob ingestion-daily keeps the prices up to date by itself. To try it now:
@@ -83,7 +83,7 @@ kubectl -n market-data logs deploy/spark-news
 When spark-clean has finished the history (its log stops changing), train the forecast:
 
 ```
-kubectl apply -f k8s/predict.yaml
+kubectl apply -f k8s/60-predict.yaml
 kubectl -n market-data create job --from=cronjob/spark-predict predict-now
 kubectl -n market-data logs job/predict-now
 ```
@@ -93,7 +93,7 @@ If it runs too early it fails with "no monthly data", just run it again later.
 Then the dashboard:
 
 ```
-kubectl apply -f k8s/dashboard.yaml
+kubectl apply -f k8s/70-dashboard.yaml
 kubectl -n market-data port-forward svc/dashboard 8501:80
 ```
 
