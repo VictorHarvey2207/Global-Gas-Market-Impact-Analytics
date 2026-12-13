@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -18,7 +19,7 @@ def load(name):
 # read the monthly table from mongo
 @st.cache_data(ttl=300)
 def load_monthly():
-    client = MongoClient("mongodb://mongodb:27017", serverSelectionTimeoutMS=3000)
+    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"), serverSelectionTimeoutMS=3000)
     rows = list(client["market"]["monthly"].find({}, {"_id": 0}))
     return pd.DataFrame(rows)
 
@@ -203,7 +204,7 @@ with tab_quality:
 # ---- live news ----
 with tab_live:
     try:
-        client = MongoClient("mongodb://mongodb:27017", serverSelectionTimeoutMS=3000)
+        client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"), serverSelectionTimeoutMS=3000)
         db = client["market"]
         windows = list(db.news_15m.find({}, {"_id": 0}))
     except Exception as error:

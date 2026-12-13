@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timezone
 
 from pymongo import MongoClient, ReplaceOne
@@ -138,7 +139,7 @@ def write_monthly(batch_df, batch_id):
         key = str(r["source"]) + "|" + str(r["series_id"]) + "|" + str(r["indicator"]) + "|" + str(r["month"])
         operations.append(ReplaceOne({"_id": key}, doc, upsert=True))
 
-    client = MongoClient("mongodb://mongodb:27017")
+    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"))
     client["market"]["monthly"].bulk_write(operations, ordered=False)
     client.close()
     print("batch", batch_id, "saved", len(operations), "months", flush=True)
