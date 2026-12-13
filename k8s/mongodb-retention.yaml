@@ -18,7 +18,8 @@ spec:
               image: market-data/spark:latest
               imagePullPolicy: IfNotPresent
               command: ["/opt/spark/bin/spark-submit", "--master", "local[1]",
-                        "--driver-memory", "1g", "/storage/publish_snapshot.py"]
+                        "--driver-memory", "1g",
+                        "--conf", "spark.hadoop.dfs.replication=2", "/storage/publish_snapshot.py"]
               env:
                 - {name: NEWS_KEEP_DAYS, value: "7"}
               resources: {requests: {memory: 1Gi}, limits: {memory: 2Gi}}
