@@ -1,0 +1,35 @@
+# ingestion: loads the full history (eia, fred, yahoo) into kafka, run it only once
+# ingestion-daily: every day sends the last 400 days again, spark removes the days it already has
+apiVersion: batch/v1
+kind: Job
+metadata: {name: ingestion, namespace: market-data}
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingestion
+          image: market-data/ingestion:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "run.py", "history"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: ingestion-daily, namespace: market-data}
+spec:
+  schedule: "0 6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: ingestion
+              image: market-data/ingestion:latest
+              imagePullPolicy: IfNotPresent
+              command: ["python", "run.py", "daily"]

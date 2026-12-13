@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: mongodb-indexes, namespace: market-data}
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: indexes
+          image: market-data/spark:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "/storage/create_indexes.py"]
+          resources: {requests: {memory: 128Mi}, limits: {memory: 512Mi}}
+          volumeMounts: [{name: scripts, mountPath: /storage, readOnly: true}]
+      volumes:
+        - name: scripts
+          configMap: {name: mongodb-scripts}

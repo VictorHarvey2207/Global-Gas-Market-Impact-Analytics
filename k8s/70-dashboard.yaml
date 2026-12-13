@@ -1,0 +1,26 @@
+# trains the forecast every 6 hours
+# run it now: kubectl -n market-data create job --from=cronjob/spark-predict predict-now
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dashboard, namespace: market-data}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: dashboard}}
+  template:
+    metadata: {labels: {app: dashboard}}
+    spec:
+      containers:
+        - name: dashboard
+          image: dashboard-local:latest
+          imagePullPolicy: Never
+          ports: [{containerPort: 8501}]
+          readinessProbe:
+            httpGet: {path: /_stcore/health, port: 8501}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: dashboard, namespace: market-data}
+spec:
+  type: NodePort
+  selector: {app: dashboard}
+  ports: [{port: 80, targetPort: 8501, nodePort: 30501}]

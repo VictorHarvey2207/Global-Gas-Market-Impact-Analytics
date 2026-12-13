@@ -1,0 +1,31 @@
+# mongo: the monthly table, the news counts, the headlines and the bad records
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: mongodb, namespace: market-data}
+spec:
+  serviceName: mongodb
+  replicas: 1
+  selector: {matchLabels: {app: mongodb}}
+  template:
+    metadata: {labels: {app: mongodb}}
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:7
+          ports: [{containerPort: 27017}]
+          volumeMounts: [{name: data, mountPath: /data/db}]
+          readinessProbe:
+            tcpSocket: {port: 27017}
+            initialDelaySeconds: 5
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mongodb, namespace: market-data}
+spec:
+  selector: {app: mongodb}
+  ports: [{port: 27017, targetPort: 27017}]

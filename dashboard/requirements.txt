@@ -1,0 +1,7 @@
+streamlit>=1.50
+pandas
+pyarrow
+plotly
+fsspec
+requests
+pymongo
