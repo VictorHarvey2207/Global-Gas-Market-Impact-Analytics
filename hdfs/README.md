@@ -7,7 +7,7 @@
 Use the current `main` setup with Kafka, the `market-data` namespace and the Spark image. Run these commands from the repo root.
 
 ```bash
-kubectl apply -f k8s/hdfs.yaml
+kubectl apply -f k8s/20-hdfs.yaml
 kubectl -n market-data rollout status statefulset/namenode
 kubectl -n market-data rollout status statefulset/datanode
 kubectl -n market-data create configmap hdfs-scripts --from-file=consumer.py --dry-run=client -o yaml | kubectl apply -f -
