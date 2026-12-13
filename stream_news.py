@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timezone
 
 from pymongo import MongoClient, ReplaceOne
@@ -97,7 +98,7 @@ def write_counts(batch_df, batch_id):
         key = r["topic"] + "|" + start.strftime("%Y-%m-%dT%H:%M")
         operations.append(ReplaceOne({"_id": key}, doc, upsert=True))
 
-    client = MongoClient("mongodb://mongodb:27017")
+    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"))
     client["market"]["news_15m"].bulk_write(operations, ordered=False)
     client.close()
     print("batch", batch_id, "saved", len(operations), "windows", flush=True)
@@ -117,7 +118,7 @@ def write_headlines(batch_df, batch_id):
                "domain": r["domain"], "url": r["url"], "title": r["title"], "tone": r["tone_num"]}
         operations.append(ReplaceOne({"_id": r["item_id"]}, doc, upsert=True))
 
-    client = MongoClient("mongodb://mongodb:27017")
+    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"))
     client["market"]["headlines"].bulk_write(operations, ordered=False)
     client.close()
     print("batch", batch_id, "saved", len(operations), "headlines", flush=True)
@@ -136,7 +137,7 @@ def write_rejects(batch_df, batch_id):
         key = str(r["partition"]) + "-" + str(r["offset"])
         operations.append(ReplaceOne({"_id": key}, doc, upsert=True))
 
-    client = MongoClient("mongodb://mongodb:27017")
+    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"))
     client["market"]["live_rejects"].bulk_write(operations, ordered=False)
     client.close()
     print("batch", batch_id, "saved", len(operations), "bad records", flush=True)

@@ -1,4 +1,5 @@
 import math
+import os
 from datetime import date
 
 from pymongo import MongoClient
@@ -13,7 +14,7 @@ spark.sparkContext.setLogLevel("ERROR")
 
 
 # read the monthly table from mongo
-client = MongoClient("mongodb://mongodb:27017")
+client = MongoClient(os.environ.get("MONGO_URI", "mongodb://mongodb:27017"))
 docs = list(client["market"]["monthly"].find({}, {"_id": 0, "source": 1, "series_id": 1, "indicator": 1,
                                                   "month": 1, "median_value": 1}))
 client.close()

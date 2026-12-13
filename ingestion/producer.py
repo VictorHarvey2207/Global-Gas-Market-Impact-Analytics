@@ -5,7 +5,8 @@ from kafka import KafkaProducer
 
 from messify import messify, shuffle_buffer
 
-producer = KafkaProducer(bootstrap_servers="kafka:9092",
+# acks all and retries so a message is not lost if a broker dies (needs more than one broker to matter)
+producer = KafkaProducer(bootstrap_servers="kafka:9092", acks="all", retries=5,
                          value_serializer=lambda record: json.dumps(record).encode("utf-8"))
 
 # the records wait here until send_all is called

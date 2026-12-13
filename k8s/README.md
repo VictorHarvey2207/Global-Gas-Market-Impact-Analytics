@@ -52,8 +52,8 @@ kubectl -n market-data get pods
 Wait until all four pods are running (about a minute). Then make the kafka topics. The market-data topic keeps its messages forever (retention.ms=-1), otherwise kafka deletes them after 7 days and we could not read the history again.
 
 ```
-kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create --topic market-data --config retention.ms=-1 --bootstrap-server localhost:9092
-kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create --topic live-news --bootstrap-server localhost:9092
+kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create --topic market-data --partitions 3 --config retention.ms=-1 --bootstrap-server localhost:9092
+kubectl -n market-data exec kafka-0 -- /opt/kafka/bin/kafka-topics.sh --create --topic live-news --partitions 3 --bootstrap-server localhost:9092
 ```
 
 ## 4. Start the streams and load the history
@@ -144,6 +144,16 @@ The monthly count should be 25322.
 ## Start a stream again from the beginning
 
 Scale the deployment to 0, delete its checkpoint folder in hdfs (/market-data/checkpoints), and for spark-clean also the folders /market-data/clean/clean and /market-data/clean/quarantine. Then scale it back to 1. If the old clean files stay, the rows would be there twice.
+
+## More nodes (not tested)
+
+Everything runs on one node. This is what to change to use more (for example `minikube start --nodes 3`):
+
+- kafka (10-kafka.yaml): more replicas needs a different node id, advertised listener and quorum voters for each broker, a headless service, and topics made with `--replication-factor 3`. The topics already have 3 partitions.
+- hdfs (20-hdfs.yaml): the number of datanodes and `dfs.replication`. The same number has to be in `spark.hadoop.dfs.replication` of the spark commands.
+- images: every node needs the three images (`minikube image load` copies them to all nodes).
+- spark runs in local mode inside one pod and mongodb is a single pod, so more nodes do not help them. For mongodb you would make a replica set and set the `MONGO_URI` variable in the spark and dashboard deployments.
+- minikube volumes live on one node, so a pod that moves to another node can lose its data.
 
 ## Pause or remove everything
 
