@@ -18,5 +18,6 @@ spec:
             - name: predict
               image: market-data/spark:latest
               imagePullPolicy: IfNotPresent
-              command: ["/opt/spark/bin/spark-submit", "--master", "local[*]", "/app/predict.py"]
+              command: ["/opt/spark/bin/spark-submit", "--master", "local[*]",
+                        "--conf", "spark.hadoop.dfs.replication=2", "/app/predict.py"]
               resources: {requests: {memory: 1Gi}, limits: {memory: 3Gi}}
