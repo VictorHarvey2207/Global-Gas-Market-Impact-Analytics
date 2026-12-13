@@ -15,10 +15,13 @@ spec:
           env:
             - {name: CLUSTER_NAME, value: market-data}
             - {name: CORE_CONF_fs_defaultFS, value: "hdfs://namenode:9000"}
-            - {name: HDFS_CONF_dfs_replication, value: "1"}
+            - {name: HDFS_CONF_dfs_replication, value: "2"}
             - {name: HDFS_CONF_dfs_webhdfs_enabled, value: "true"}
             - {name: HDFS_CONF_dfs_permissions_enabled, value: "false"}
           volumeMounts: [{name: data, mountPath: /hadoop/dfs/name}]
+          readinessProbe:
+            tcpSocket: {port: 9000}
+            initialDelaySeconds: 10
   volumeClaimTemplates:
     - metadata: {name: data}
       spec:
@@ -39,30 +42,47 @@ kind: StatefulSet
 metadata: {name: datanode, namespace: market-data}
 spec:
   serviceName: datanode
-  replicas: 1
+  replicas: 2
   selector: {matchLabels: {app: datanode}}
   template:
     metadata: {labels: {app: datanode}}
     spec:
+      # spread the replicas when the cluster has more than one node
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector: {matchLabels: {app: datanode}}
+                topologyKey: kubernetes.io/hostname
       containers:
         - name: datanode
           image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
-          ports: [{containerPort: 9864}]
+          ports: [{containerPort: 9864}, {containerPort: 9866}]
           env:
             - {name: CORE_CONF_fs_defaultFS, value: "hdfs://namenode:9000"}
-            - {name: HDFS_CONF_dfs_replication, value: "1"}
+            - {name: HDFS_CONF_dfs_replication, value: "2"}
+            - name: POD_NAME
+              valueFrom:
+                fieldRef: {fieldPath: metadata.name}
+            - {name: HDFS_CONF_dfs_datanode_hostname, value: "$(POD_NAME).datanode.market-data.svc.cluster.local"}
           volumeMounts: [{name: data, mountPath: /hadoop/dfs/data}]
+          readinessProbe:
+            tcpSocket: {port: 9866}
+            initialDelaySeconds: 15
   volumeClaimTemplates:
     - metadata: {name: data}
       spec:
         accessModes: [ReadWriteOnce]
         resources: {requests: {storage: 10Gi}}
 ---
-# headless service so the datanode's pod hostname resolves for WebHDFS redirects
 apiVersion: v1
 kind: Service
 metadata: {name: datanode, namespace: market-data}
 spec:
   clusterIP: None
+  publishNotReadyAddresses: true
   selector: {app: datanode}
-  ports: [{port: 9864}]
+  ports:
+    - {name: web, port: 9864}
+    - {name: data, port: 9866}
